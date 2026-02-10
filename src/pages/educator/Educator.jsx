@@ -1,21 +1,33 @@
-import React from 'react'
-import { Outlet } from 'react-router-dom'
+import React, { useContext, useEffect } from 'react'
+import { Outlet, useNavigate } from 'react-router-dom'
 import SideBar from '../../components/educator/SideBar'
 import Navbar from '../../components/educator/Navbar'
 import Footer from '../../components/educator/Footer'
+import { AppContext } from '../../context/AppContext'
 
 const Educator = () => {
+    const { isEducator, loadingUser } = useContext(AppContext)
+    const navigate = useNavigate()
+
+    useEffect(() => {
+        if (!loadingUser && !isEducator) {
+            navigate('/')
+        }
+    }, [isEducator, loadingUser, navigate])
+
+    if (loadingUser) return null;
+    if (!isEducator) return null;
     return (
-        <div className="min-h-screen bg-[#F5F5F7] text-[#1D1616] relative flex flex-col font-sans selection:bg-[#D84040]/10 selection:text-[#D84040] overflow-x-hidden">
+        <div className="min-h-screen bg-[#FFFFFF] text-[#4B87F8] relative flex flex-col font-sans selection:bg-[#4B87F8]/10 selection:text-[#4B87F8] overflow-x-hidden">
             <Navbar />
 
             <div className='flex flex-1 relative overflow-hidden'>
-                {/* Side Navigation Module */}
+                {/* Main Navigation Menu */}
                 <SideBar />
 
-                {/* Main Command Console */}
-                <main className='flex-1 relative overflow-y-auto overflow-x-hidden custom-scrollbar bg-white/40 backdrop-blur-sm border-l border-black/5'>
-                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,#D8404005,transparent)] pointer-events-none"></div>
+                {/* Primary Workspace */}
+                <main className='flex-1 relative overflow-y-auto overflow-x-hidden custom-scrollbar bg-white/40 backdrop-blur-md border-l-[3px] border-[#4B87F8]/10'>
+                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,#4B87F808,transparent)] pointer-events-none"></div>
                     <div className="relative z-10 w-full min-h-full overflow-x-hidden">
                         <Outlet />
                     </div>
@@ -27,8 +39,8 @@ const Educator = () => {
             <style>{`
                 .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
                 .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
-                .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.05); border-radius: 99px; }
-                .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(216,64,64,0.1); }
+                .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(75, 135, 248, 0.1); border-radius: 99px; }
+                .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(75, 135, 248, 0.2); }
                 
                 .table-container {
                     width: 100%;
@@ -43,7 +55,6 @@ const Educator = () => {
                     }
                 }
 
-                /* Text wrapping fixes */
                 .break-words-industrial {
                     word-wrap: break-word;
                     overflow-wrap: anywhere;

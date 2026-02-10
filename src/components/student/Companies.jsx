@@ -12,95 +12,75 @@ const Companies = () => {
   ];
 
   return (
-    <div className="py-32 relative overflow-hidden bg-[#1D1616]" style={{ borderTop: '4px solid #D84040' }}>
+    <div className="py-24 md:py-32 relative overflow-hidden bg-[#B0E0E6] border-y-[3px] border-[#4B87F8]/5">
 
-      {/* 3D Perspective Grid System */}
-      <div className="absolute inset-0 z-0 pointer-events-none opacity-20">
+      {/* Grid Pattern Overlay */}
+      <div className="absolute inset-0 z-0 pointer-events-none opacity-[0.05]">
         <div
           className="absolute inset-0"
           style={{
-            backgroundImage: "linear-gradient(#EEEEEE 1px, transparent 1px), linear-gradient(90deg, #EEEEEE 1px, transparent 1px)",
-            backgroundSize: '40px 40px',
-            transform: 'perspective(500px) rotateX(60deg) translateY(-100px) scale(2)',
+            backgroundImage: "linear-gradient(#4B87F8 1px, transparent 1px), linear-gradient(90deg, #4B87F8 1px, transparent 1px)",
+            backgroundSize: '60px 60px',
+            transform: 'perspective(500px) rotateX(45deg) translateY(-50px) scale(1.5)',
             transformOrigin: 'top'
           }}
         ></div>
-        <div className="absolute inset-0 bg-gradient-to-t from-[#1D1616] via-transparent to-[#1D1616]"></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-white/20 via-transparent to-white/20"></div>
       </div>
 
-      {/* Pulsing Digital Heartbeat Scanline */}
-      <div className="absolute top-0 left-0 w-full h-full pointer-events-none z-10 overflow-hidden">
-        <div className="w-full h-[2px] bg-[#D84040] shadow-[0_0_20px_#D84040] animate-[heartbeat_3s_infinite] opacity-50"></div>
-      </div>
+      <div className="relative z-20 max-w-7xl mx-auto px-6">
 
-      <div className="relative z-20 max-w-7xl mx-auto px-4 md:px-6">
-
-        {/* Floating Technical HUD Header */}
-        <div className="flex flex-col md:flex-row items-center justify-between mb-16 md:mb-24 border-l-4 border-r-4 px-4 md:px-8 py-6 bg-white/5 backdrop-blur-md" style={{ borderColor: '#EEEEEE' }}>
-          <div className="flex flex-col items-center md:items-start text-center md:text-left">
-            <div className="flex items-center gap-2 mb-1">
-              <div className="w-2 h-2 animate-ping" style={{ backgroundColor: '#D84040' }}></div>
-              <span className="text-[8px] md:text-[10px] font-black uppercase tracking-[0.3em] md:tracking-[0.5em]" style={{ color: '#D84040' }}>ARCHIVE_LINK_STABLE</span>
+        {/* Header Section */}
+        <div className="flex flex-col md:flex-row items-center justify-between mb-16 border-b-2 border-[#4B87F8]/10 pb-10">
+          <div className="flex flex-col items-center md:items-start text-center md:text-left gap-2">
+            <div className="flex items-center gap-3">
+              <div className="w-3 h-3 rounded-full bg-[#4B87F8] animate-pulse"></div>
+              <span className="text-[10px] md:text-xs font-black uppercase tracking-[0.4em] text-[#4B87F8]">Industry Partners</span>
             </div>
-            <h2 className="text-3xl md:text-6xl font-black uppercase italic tracking-tighter leading-none" style={{ color: '#EEEEEE' }}>
-              STRATEGIC <span style={{ color: '#D84040' }}>ALLIES</span>
+            <h2 className="text-3xl md:text-5xl font-black uppercase italic tracking-tighter leading-none text-[#4B87F8]">
+              TRUSTED <span className="text-[#FFD700]">BY</span>
             </h2>
           </div>
 
-          <div className="mt-6 md:mt-0 text-center md:text-right">
-            <div className="text-[9px] font-black uppercase tracking-[0.3em] opacity-40 mb-2" style={{ color: '#EEEEEE' }}>AUTH_TOKEN: 0x8E1616_D84040</div>
-            <div className="flex gap-1 justify-center md:justify-end">
-              {[...Array(8)].map((_, i) => (
-                <div key={i} className="w-1 h-3 transition-colors" style={{ backgroundColor: 'rgba(238, 238, 238, 0.2)' }}></div>
+          <div className="mt-8 md:mt-0 text-center md:text-right flex flex-col items-center md:items-end gap-3">
+            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[#4B87F8]/30">Leading Companies Worldwide // 2026</span>
+            <div className="flex gap-1.5">
+              {[...Array(6)].map((_, i) => (
+                <div key={i} className="w-1.5 h-4 bg-[#4B87F8]" style={{ opacity: 0.2 + (i * 0.1) }}></div>
               ))}
             </div>
           </div>
         </div>
 
-        {/* Clean Static Logo Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 border border-white/10" style={{ backgroundColor: 'rgba(238, 238, 238, 0.02)' }}>
+        {/* Logo Grid */}
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-px bg-[#4B87F8]/10 border-2 border-[#4B87F8]/5 rounded-3xl overflow-hidden shadow-sm">
           {companyList.map((company, index) => (
             <div
               key={index}
-              className="flex items-center justify-center p-6 md:p-10 border border-white/5"
+              className="flex items-center justify-center p-8 md:p-12 bg-white hover:bg-[#B0E0E6] transition-colors group"
             >
               <img
                 src={company.img}
                 alt={company.alt}
-                className="w-20 md:w-32 h-auto invert grayscale opacity-60 object-contain transition-all"
+                className="w-24 md:w-32 h-auto grayscale opacity-40 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-500 transition-transform group-hover:scale-110 object-contain"
               />
             </div>
           ))}
         </div>
 
-        {/* Bottom Status Bar */}
-        <div className="mt-12 md:mt-16 flex flex-col md:flex-row items-center gap-6 justify-between opacity-30 px-2 overflow-hidden w-full">
-          <div className="text-[8px] md:text-[9px] font-black uppercase tracking-[0.2em] md:tracking-[0.4em] flex flex-wrap justify-center items-center gap-4" style={{ color: '#EEEEEE' }}>
-            <span className="animate-pulse whitespace-nowrap" style={{ color: '#D84040' }}>● LIVE_FEED</span>
-            <div className="w-16 md:w-32 h-px bg-white/20"></div>
-            <span className="whitespace-nowrap">LOC: GLOBAL_OPS</span>
+        {/* Status Line */}
+        <div className="mt-12 md:mt-16 flex flex-col md:flex-row items-center justify-between gap-6 opacity-60">
+          <div className="flex items-center gap-6">
+            <span className="text-[9px] font-black uppercase tracking-widest text-[#4B87F8]">Recognized Worldwide</span>
+            <div className="w-16 md:w-32 h-[2px] bg-[#4B87F8]/20"></div>
+            <span className="text-[9px] font-black uppercase tracking-widest text-[#4B87F8]">Hecademy Network</span>
           </div>
-
-          <div className="flex gap-2 md:gap-4 flex-wrap justify-center">
-            <div className="px-2 md:px-3 py-1 border text-[7px] md:text-[8px] font-black uppercase tracking-[1px] md:tracking-[2px]" style={{ borderColor: '#EEEEEE', color: '#EEEEEE' }}>SECURE_SYC_V.4</div>
-            <div className="px-2 md:px-3 py-1 border text-[7px] md:text-[8px] font-black uppercase tracking-[1px] md:tracking-[2px]" style={{ borderColor: '#D84040', color: '#D84040' }}>D84040_PROTOCOL</div>
+          <div className="flex gap-4">
+            <div className="px-3 py-1 bg-white border border-[#4B87F8]/10 text-[8px] font-black uppercase tracking-widest text-[#4B87F8]">Node v.2.6</div>
+            <div className="px-3 py-1 bg-[#FFD700]/10 border border-[#FFD700]/20 text-[8px] font-black uppercase tracking-widest text-[#4B87F8]">Verified</div>
           </div>
         </div>
       </div>
-
-      <style dangerouslySetInnerHTML={{
-        __html: `
-        @keyframes heartbeat {
-          0% { transform: translateY(-100vh); opacity: 0; }
-          10% { opacity: 1; }
-          40% { transform: translateY(100vh); opacity: 0; }
-          100% { transform: translateY(100vh); opacity: 0; }
-        }
-        @keyframes scan {
-          0% { transform: translateY(-100%); }
-          100% { transform: translateY(100%); }
-        }
-      `}} />
     </div>
   );
 };

@@ -6,12 +6,12 @@ const Hero = () => {
   return (
     <div
       className="relative w-full h-[calc(100vh-72px)] min-h-[500px] md:min-h-[600px] flex flex-col items-stretch overflow-hidden"
-      style={{ backgroundColor: '#1D1616' }} // brand-black
+      style={{ backgroundColor: '#B0E0E6' }} // powder blue
     >
       {/* Structural Grid Overlay - Precision Guide */}
-      <div className="absolute inset-0 grid grid-cols-4 md:grid-cols-6 lg:grid-cols-12 pointer-events-none opacity-[0.05]">
+      <div className="absolute inset-0 grid grid-cols-4 md:grid-cols-6 lg:grid-cols-12 pointer-events-none opacity-50">
         {[...Array(12)].map((_, i) => (
-          <div key={i} className="border-r h-full last:border-r-0" style={{ borderRightColor: '#EEEEEE' }}></div>
+          <div key={i} className="border-r h-full last:border-r-0" style={{ borderRightColor: 'silver' }}></div>
         ))}
       </div>
 
@@ -20,35 +20,35 @@ const Hero = () => {
 
         {/* Header Metadata - Minimal Margins */}
         <div className="flex items-center justify-center gap-4 mb-3 md:mb-5 mt-[-2rem] md:mt-[-4rem]">
-          <span className="text-[11px] md:text-[12px] font-black uppercase tracking-[0.3em] border-b" style={{ color: '#EEEEEE', opacity: 0.5, borderBottomColor: '#D84040' }}>
-            ARCHIVE_V.24
+          <span className="text-[11px] md:text-[12px] font-black uppercase tracking-[0.3em] border-b" style={{ color: '#4B87F8', opacity: 0.5, borderBottomColor: '#FFD700' }}>
+            Hecademy_Core
           </span>
           <div className="flex gap-1.5">
-            <div className="w-2 h-2 rounded-full border" style={{ borderColor: '#EEEEEE', backgroundColor: '#D84040' }}></div>
-            <div className="w-2 h-2 rounded-full border" style={{ borderColor: '#EEEEEE', backgroundColor: '#8E1616' }}></div>
-            <div className="w-2 h-2 rounded-full border" style={{ borderColor: '#EEEEEE', backgroundColor: '#EEEEEE' }}></div>
+            <div className="w-2 h-2 rounded-full border" style={{ borderColor: 'silver', backgroundColor: '#4B87F8' }}></div>
+            <div className="w-2 h-2 rounded-full border" style={{ borderColor: 'silver', backgroundColor: '#FFD700' }}></div>
+            <div className="w-2 h-2 rounded-full border" style={{ borderColor: 'silver', backgroundColor: 'white' }}></div>
           </div>
         </div>
 
         {/* Headline - Restored Mobile Impact */}
         <div className="w-full text-center mb-5 md:mb-8">
-          <h1 className="text-[clamp(2.4rem,9vw,5.5rem)] font-black leading-[0.9] uppercase italic tracking-tighter" style={{ color: '#EEEEEE' }}>
-            Architect <br />
+          <h1 className="text-[clamp(2.4rem,9vw,5.5rem)] font-black leading-[0.9] uppercase italic tracking-tighter" style={{ color: '#4B87F8' }}>
+            Build Your <br />
             <span className="relative inline-block">
-              Your Mind
-              <div className="absolute -inset-x-3 md:-inset-x-4 top-1/2 -translate-y-1/2 h-[80%] -z-10 -rotate-1 shadow-[4px_4px_0_0_#EEEEEE]" style={{ backgroundColor: '#8E1616' }}></div>
+              Best Self
+              <div className="absolute -inset-x-3 md:-inset-x-4 top-1/2 -translate-y-1/2 h-[80%] -z-10 -rotate-1 shadow-[4px_4px_0_0_#FFD700]" style={{ backgroundColor: 'white', border: '2.5px solid #4B87F8' }}></div>
             </span>
           </h1>
         </div>
 
         {/* Description Zone - Better Mobile Readability */}
         <div className="max-w-2xl w-full text-center flex flex-col items-center space-y-5 md:space-y-8">
-          <div className="relative p-5 md:p-8 border-[2.5px] backdrop-blur-sm self-stretch md:self-auto shadow-[4px_4px_0_0_#EEEEEE]" style={{ backgroundColor: 'rgba(29, 22, 22, 0.6)', borderColor: '#EEEEEE' }}>
-            <p className="text-[15px] md:text-xl font-bold leading-tight uppercase tracking-tight italic" style={{ color: '#EEEEEE' }}>
-              Curated archives tailored to <span className="underline decoration-2 underline-offset-4 font-black" style={{ color: '#D84040' }}>Your Synaptic Load.</span> <br /> Master skills at the pace of modern intelligence.
+          <div className="relative p-5 md:p-8 border-[2.5px] backdrop-blur-sm self-stretch md:self-auto shadow-[4px_4px_0_0_#FFD700] bg-white/60" style={{ borderColor: '#4B87F8' }}>
+            <p className="text-[15px] md:text-xl font-bold leading-tight uppercase tracking-tight italic" style={{ color: '#4B87F8' }}>
+              Expert-led courses tailored to <span className="underline decoration-2 underline-offset-4 font-black" style={{ color: '#FFD700' }}>Your Career Goals.</span> <br /> Start learning today and unlock your potential.
             </p>
-            <div className="absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2" style={{ borderColor: '#EEEEEE' }}></div>
-            <div className="absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2" style={{ borderColor: '#EEEEEE' }}></div>
+            <div className="absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2" style={{ borderColor: '#FFD700' }}></div>
+            <div className="absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2" style={{ borderColor: '#FFD700' }}></div>
           </div>
 
           <div className="w-full max-w-xl px-2">
@@ -57,12 +57,12 @@ const Hero = () => {
         </div>
 
         {/* Technical Bottom Bar */}
-        <div className="absolute bottom-4 left-4 right-4 md:left-12 md:right-12 flex justify-between items-end border-t pt-2" style={{ borderTopColor: 'rgba(238, 238, 238, 0.1)' }}>
+        <div className="absolute bottom-4 left-4 right-4 md:left-12 md:right-12 flex justify-between items-end border-t pt-2" style={{ borderTopColor: '#4B87F8' }}>
           <div className="flex flex-col">
-            <span className="text-[8px] font-black uppercase tracking-widest leading-none mb-1" style={{ color: '#EEEEEE', opacity: 0.3 }}>Status_Report</span>
-            <span className="text-[10px] font-black uppercase animate-pulse" style={{ color: '#D84040' }}>Online // Ready</span>
+            <span className="text-[8px] font-black uppercase tracking-widest leading-none mb-1" style={{ color: '#4B87F8', opacity: 0.3 }}>Status_Report</span>
+            <span className="text-[10px] font-black uppercase animate-pulse" style={{ color: '#FFD700' }}>System_Ready</span>
           </div>
-          <div className="text-[8px] font-black uppercase tracking-[0.2em] hidden sm:block" style={{ color: '#EEEEEE', opacity: 0.3 }}>
+          <div className="text-[8px] font-black uppercase tracking-[0.2em] hidden sm:block" style={{ color: '#4B87F8', opacity: 0.3 }}>
             Hecademy_Core_Module // 2026
           </div>
         </div>

@@ -1,7 +1,8 @@
 import React, { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import Footer from "../../components/student/Footer";
-import { AlertTriangle, Home, RefreshCcw } from "lucide-react";
+import { Home, Search, ArrowLeft, Cpu } from "lucide-react";
+import { motion } from "framer-motion";
 
 const NotFound = () => {
   const navigate = useNavigate();
@@ -11,80 +12,77 @@ const NotFound = () => {
   }, []);
 
   return (
-    <div className="bg-[#F5F5F7] min-h-screen flex flex-col">
-      <div className="flex-grow relative flex flex-col justify-center items-center px-8 py-20 text-center">
+    <div className="bg-[#B0E0E6]/10 min-h-screen flex flex-col selection:bg-[#4B87F8]/10 selection:text-[#4B87F8]">
+      <div className="flex-grow relative flex flex-col justify-center items-center px-8 py-20 text-center overflow-hidden">
 
-        {/* Atmosphere: Perspective Grid */}
-        <div className="absolute inset-0 opacity-[0.02] pointer-events-none"
-          style={{
-            backgroundImage: 'linear-gradient(#1D1616 1px, transparent 1px), linear-gradient(90deg, #1D1616 1px, transparent 1px)',
-            backgroundSize: '40px 40px',
-            transform: 'perspective(1000px) rotateX(45deg) scale(2)',
-            transformOrigin: 'top'
-          }}>
-        </div>
+        {/* Backdrop Element */}
+        <div className="absolute top-0 right-0 w-1/2 h-full bg-[#4B87F8]/5 -skew-x-12 translate-x-1/2 pointer-events-none"></div>
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[#4B87F8]/5 rounded-full blur-[120px] pointer-events-none"></div>
 
         <div className="z-10 max-w-2xl w-full">
 
-          {/* Error Code Cluster */}
-          <div className="relative mb-8 inline-block">
-            <div className="absolute -top-10 left-1/2 -translate-x-1/2 flex items-center gap-2 px-3 py-1 bg-[#D84040] text-white text-[8px] font-black uppercase tracking-widest animate-pulse">
-              <AlertTriangle className="w-3 h-3" /> CRITICAL_EXCEPTION_0X404
+          {/* Error Illustration */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="relative mb-12"
+          >
+            <div className="inline-flex items-center gap-3 bg-white px-4 py-2 border-2 border-[#4B87F8]/10 rounded-2xl shadow-sm mb-8">
+              <Cpu size={16} className="text-[#4B87F8] animate-pulse" />
+              <span className="text-[10px] font-black uppercase tracking-[0.4em] text-[#4B87F8] italic">Error Detected</span>
             </div>
-            <h1 className="text-[120px] md:text-[200px] font-black italic text-[#1D1616] leading-none tracking-tighter select-none opacity-90 drop-shadow-[15px_15px_0_#D84040]">
+
+            <h1 className="text-[120px] md:text-[180px] font-black italic text-[#1D1616] leading-none tracking-tighter drop-shadow-[20px_20px_0_#4B87F810]">
               404
             </h1>
-            <div className="absolute -bottom-4 right-0 text-[10px] font-black uppercase text-[#1D1616]/20 tracking-[0.5em]">
-              SEGMENT_NOT_LOCATED
-            </div>
-          </div>
 
-          {/* Diagnostic Feed */}
-          <div className="bg-white border-4 border-[#1D1616] p-8 md:p-10 shadow-[12px_12px_0_0_rgba(29,22,22,0.05)] text-left mb-12">
-            <div className="flex items-center gap-3 mb-6 border-b-2 border-[#1D1616] pb-4">
-              <div className="w-2 h-2 bg-[#D84040]"></div>
-              <span className="text-[10px] font-black uppercase tracking-widest text-[#1D1616]">DIAGNOSTIC_LOG // ADDR_RESOLUTION_FAIL</span>
+            <p className="text-2xl md:text-4xl font-black uppercase italic text-[#4B87F8] mt-4 tracking-tighter">
+              Page Not Found
+            </p>
+          </motion.div>
+
+          {/* Simple Message Card */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 0.2 }}
+            className="bg-white border-[6px] border-[#4B87F8]/10 p-10 md:p-12 rounded-[3.5rem] shadow-2xl shadow-[#4B87F8]/5 mb-16 relative overflow-hidden"
+          >
+            <div className="absolute top-0 right-0 p-8 opacity-[0.03] pointer-events-none rotate-12">
+              <Search size={150} />
             </div>
 
-            <div className="space-y-4 font-bold text-gray-500 uppercase text-[10px] md:text-xs leading-loose">
-              <p className="flex gap-4">
-                <span className="text-[#D84040] shrink-0">[ERROR]:</span>
-                <span>The requested data segment does not exist within the primary HECADEMY repositories.</span>
-              </p>
-              <p className="flex gap-4">
-                <span className="text-[#D84040] shrink-0">[STATUS]:</span>
-                <span>Uplink failed. Pointer redirected to null-space.</span>
-              </p>
-              <p className="flex gap-4">
-                <span className="text-[#D84040] shrink-0">[ACTION]:</span>
-                <span>Establish new path protocol or return to mission control immediately.</span>
+            <div className="relative z-10 space-y-6">
+              <div className="w-12 h-1 bg-[#FFD700] rounded-full mx-auto"></div>
+              <p className="text-lg md:text-xl font-bold text-[#1D1616]/60 leading-relaxed uppercase italic">
+                We couldn't find the page you're looking for. It might have been moved, or the link is incorrect.
               </p>
             </div>
-          </div>
+          </motion.div>
 
-          {/* Recovery Buttons */}
+          {/* Action Hub */}
           <div className="flex flex-col md:flex-row justify-center gap-6">
             <button
               onClick={() => navigate("/")}
-              className="flex items-center justify-center gap-4 px-10 py-5 bg-[#1D1616] text-white font-black uppercase tracking-[0.3em] text-xs transition-all hover:-translate-y-1 hover:shadow-[8px_8px_0_0_#D84040] active:translate-y-0"
+              className="group flex-1 flex items-center justify-center gap-4 px-10 py-6 bg-[#1D1616] text-white font-black uppercase tracking-[0.3em] text-xs rounded-2xl shadow-[10px_10px_0_0_#4B87F8] hover:shadow-none hover:bg-[#4B87F8] transition-all active:scale-95"
             >
-              <Home className="w-4 h-4" /> RETURN_TO_BASE
+              <Home className="w-4 h-4" /> Go Home
             </button>
             <button
-              onClick={() => window.location.reload()}
-              className="flex items-center justify-center gap-4 px-10 py-5 bg-white border-4 border-[#1D1616] text-[#1D1616] font-black uppercase tracking-[0.3em] text-xs transition-all hover:-translate-y-1 hover:shadow-[8px_8px_0_0_#D84040] active:translate-y-0"
+              onClick={() => navigate(-1)}
+              className="flex-1 flex items-center justify-center gap-4 px-10 py-6 bg-white border-4 border-[#4B87F8]/10 text-[#4B87F8] font-black uppercase tracking-[0.3em] text-xs rounded-2xl hover:bg-[#B0E0E6]/10 transition-all active:scale-95"
             >
-              <RefreshCcw className="w-4 h-4" /> RETRY_SYNC
+              <ArrowLeft className="w-4 h-4" /> Go Back
             </button>
           </div>
 
         </div>
 
-        {/* Industrial Decal */}
-        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 w-[80%] flex items-center gap-4 opacity-5 pointer-events-none">
-          <div className="h-px flex-grow bg-[#1D1616]"></div>
-          <span className="text-[8px] font-black uppercase tracking-[1em]">HECADEMY_CORE_SHIELD_ACTIVE</span>
-          <div className="h-px flex-grow bg-[#1D1616]"></div>
+        {/* Global Decorations */}
+        <div className="absolute bottom-12 left-12 flex gap-2">
+          {[...Array(4)].map((_, i) => (
+            <div key={i} className="w-1.5 h-10 bg-[#4B87F8]/10 rounded-full" style={{ opacity: 0.2 + (i * 0.2) }}></div>
+          ))}
         </div>
 
       </div>

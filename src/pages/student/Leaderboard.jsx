@@ -4,7 +4,7 @@ import axios from "axios";
 import { toast } from "../../context/ToastContext";
 import Loading from "../../components/student/Loading";
 import Footer from "../../components/student/Footer";
-import { Award, Target, Zap, ShieldAlert, Activity, Layout, ChevronLeft, Terminal } from "lucide-react";
+import { Award, Target, Zap, ShieldAlert, Activity, Layout, ChevronLeft, Terminal, Cpu, Database, ChevronRight, Users } from "lucide-react";
 
 const Leaderboard = () => {
   const { backendUrl, getToken, userData, isEducator, navigate } = useContext(AppContext);
@@ -28,7 +28,7 @@ const Leaderboard = () => {
 
       if (data.success) {
         const filtered = (data.leaderboard || []).filter(
-          (user) => !blockedUsers.includes(user._id)
+          (user) => !blockedUsers.includes(user._id) && !user.isEducator
         );
 
         const hasChanged = JSON.stringify(filtered) !== JSON.stringify(leaderboard);
@@ -59,26 +59,26 @@ const Leaderboard = () => {
   // 🔒 Restrict educators
   if (isEducator) {
     return (
-      <div className="min-h-screen bg-[#1D1616] flex flex-col justify-center items-center p-6 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'linear-gradient(#D84040 1px, transparent 1px), linear-gradient(90deg, #D84040 1px, transparent 1px)', backgroundSize: '40px 40px' }}></div>
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#D84040]/10 blur-[120px] rounded-full"></div>
+      <div className="min-h-screen bg-white flex flex-col justify-center items-center p-8 relative overflow-hidden">
+        <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: 'linear-gradient(#4B87F8 1px, transparent 1px), linear-gradient(90deg, #4B87F8 1px, transparent 1px)', backgroundSize: '60px 60px' }}></div>
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#4B87F8]/5 blur-[150px] rounded-full"></div>
 
-        <div className="max-w-md w-full bg-white/5 backdrop-blur-2xl border border-[#D84040]/30 rounded-[3rem] p-10 md:p-14 text-center relative z-10 shadow-3xl">
-          <div className="w-20 h-20 bg-[#D84040]/20 rounded-3xl flex items-center justify-center text-[#D84040] mx-auto mb-8 animate-pulse">
-            <ShieldAlert size={40} />
+        <div className="max-w-xl w-full bg-white border-4 border-[#4B87F8]/10 rounded-[4rem] p-12 md:p-20 text-center relative z-10 shadow-[30px_30px_60px_rgba(75,135,248,0.05)]">
+          <div className="w-24 h-24 bg-[#B0E0E6]/20 rounded-[2.5rem] flex items-center justify-center text-[#4B87F8] mx-auto mb-10 border-2 border-[#4B87F8]/5 shadow-sm">
+            <ShieldAlert size={48} className="animate-pulse" />
           </div>
-          <h1 className="text-3xl font-black italic text-white uppercase tracking-tighter mb-4">
-            Security_Alert
+          <h1 className="text-4xl font-black italic text-[#4B87F8] uppercase tracking-tighter mb-6 leading-none">
+            Access <span className="text-[#FFD700]">Restricted</span>
           </h1>
-          <p className="text-gray-400 text-sm font-bold uppercase tracking-widest leading-relaxed mb-10">
-            Nodal Hierarchy access is restricted to operational learners only. Educator credentials invalidated.
+          <p className="text-[#4B87F8]/60 text-sm font-black uppercase tracking-[0.2em] leading-relaxed mb-12 italic">
+            Participating rankings are restricted to students. Educator accounts are excluded from these rankings.
           </p>
           <button
             onClick={() => navigate('/dashboard')}
-            className="w-full bg-[#D84040] text-white py-5 rounded-2xl font-black text-xs uppercase tracking-[0.3em] hover:bg-[#D84040]/80 transition-all flex items-center justify-center gap-3 group"
+            className="w-full bg-[#4B87F8] text-white py-6 rounded-[2rem] font-black text-xs uppercase tracking-[0.4em] hover:bg-[#FFD700] hover:text-[#4B87F8] transition-all flex items-center justify-center gap-4 group shadow-[15px_15px_0_0_#B0E0E6] hover:shadow-none hover:translate-x-1 hover:translate-y-1"
           >
-            <ChevronLeft size={16} className="group-hover:-translate-x-1 transition-transform" />
-            Terminate_Session
+            <ChevronLeft size={20} className="group-hover:-translate-x-2 transition-transform" />
+            Back to Dashboard
           </button>
         </div>
       </div>
@@ -86,138 +86,119 @@ const Leaderboard = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] selection:bg-[#D84040]/10 selection:text-[#D84040]">
+    <div className="min-h-screen bg-white flex flex-col selection:bg-[#4B87F8]/10 selection:text-[#4B87F8]">
 
-      {/* 🚀 Tactical Header */}
-      <div className="bg-[#1D1616] pt-24 pb-32 px-6 md:px-10 lg:px-20 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-full md:w-[60%] h-full bg-gradient-to-l from-[#D84040]/5 to-transparent"></div>
-        <div className="absolute inset-0 opacity-[0.03] pointer-events-none" style={{ backgroundImage: 'radial-gradient(#fff 1px, transparent 1px)', backgroundSize: '30px 30px' }}></div>
+      {/* Intelligence Header */}
+      <div className="bg-[#B0E0E6]/10 pt-28 pb-40 px-8 md:px-14 lg:px-24 relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-full md:w-[70%] h-full bg-[#4B87F8]/5 -skew-x-12 translate-x-1/2 pointer-events-none"></div>
+        <div className="absolute inset-0 opacity-[0.05] pointer-events-none" style={{ backgroundImage: 'radial-gradient(#4B87F8 1px, transparent 1px)', backgroundSize: '40px 40px' }}></div>
 
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-end gap-10 relative z-10">
-          <div className="space-y-6">
-            <div className="flex items-center gap-4">
-              <div className="w-12 h-1 bg-[#D84040]"></div>
-              <span className="text-xs font-black uppercase tracking-[0.5em] text-[#D84040] italic">Hiearchy_Readout_V.01</span>
+        <div className="max-w-[1600px] mx-auto flex flex-col md:flex-row justify-between items-start md:items-end gap-12 relative z-10">
+          <div className="space-y-8 flex-1">
+            <div className="flex items-center gap-5">
+              <div className="w-16 h-1 bg-[#FFD700] rounded-full"></div>
+              <span className="text-[10px] font-black uppercase tracking-[0.6em] text-[#4B87F8] italic">Community Hub</span>
             </div>
-            <h1 className="text-5xl md:text-7xl font-black italic tracking-tighter text-white uppercase leading-[0.85]">
-              Nodal<br />
-              <span className="text-[#D84040]">Hierarchy</span>
+            <h1 className="text-5xl md:text-8xl font-black italic tracking-tighter text-[#4B87F8] uppercase leading-[0.85]">
+              OUR<br />
+              <span className="text-[#FFD700]">STUDENTS</span>
             </h1>
-            <p className="text-gray-500 text-[10px] md:text-xs font-bold uppercase tracking-[0.3em] max-w-sm">
-              Operational sequence rankings based on nodal synchronization efficiency.
+            <p className="text-[#4B87F8]/40 text-[10px] md:text-xs font-black uppercase tracking-[0.3em] max-w-lg italic">
+              A list of students currently participating in the Hecademy ecosystem.
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-4 w-full md:w-auto">
-            <div className="bg-white/5 backdrop-blur-xl border border-white/10 p-6 rounded-[2rem] flex items-center gap-4 group">
-              <div className="w-12 h-12 rounded-2xl bg-[#D84040]/20 flex items-center justify-center text-[#D84040]">
-                <Target size={24} />
+          <div className="grid grid-cols-2 gap-6 w-full md:w-auto min-w-[400px]">
+            <div className="bg-white p-8 rounded-[3rem] border-2 border-[#4B87F8]/5 flex items-center gap-6 group hover:border-[#4B87F8]/20 transition-all shadow-sm">
+              <div className="w-14 h-14 rounded-2xl bg-[#B0E0E6]/20 flex items-center justify-center text-[#4B87F8] border border-[#4B87F8]/10 group-hover:scale-110 transition-transform">
+                <Users size={28} />
               </div>
               <div>
-                <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest leading-none mb-1">Active_Nodes</p>
-                <p className="text-3xl font-black text-white italic">{leaderboard.length}</p>
+                <p className="text-[9px] font-black text-[#4B87F8]/40 uppercase tracking-widest leading-none mb-2">Participants</p>
+                <p className="text-4xl font-black text-[#4B87F8] italic tracking-tighter">{leaderboard.length}</p>
               </div>
             </div>
-            <div className="bg-white/5 backdrop-blur-xl border border-white/10 p-6 rounded-[2rem] flex items-center gap-4 group">
-              <div className="w-12 h-12 rounded-2xl bg-green-500/20 flex items-center justify-center text-green-500">
-                <Activity size={24} />
+            <div className="bg-white p-8 rounded-[3rem] border-2 border-[#4B87F8]/5 flex items-center gap-6 group hover:border-[#4B87F8]/20 transition-all shadow-sm">
+              <div className="w-14 h-14 rounded-2xl bg-[#B0E0E6]/20 flex items-center justify-center text-[#FFD700] border border-[#FFD700]/10 group-hover:scale-110 transition-transform">
+                <Activity size={28} className="animate-pulse" />
               </div>
               <div>
-                <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest leading-none mb-1">Update_Pulse</p>
-                <p className="text-3xl font-black text-white italic">3s</p>
+                <p className="text-[9px] font-black text-[#FFD700]/60 uppercase tracking-widest leading-none mb-2">Live Sync</p>
+                <p className="text-4xl font-black text-[#4B87F8] italic tracking-tighter">ON</p>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      <main className="max-w-7xl mx-auto px-6 md:px-10 lg:px-20 -mt-16 relative z-20 pb-24">
+      <main className="flex-grow max-w-[1600px] mx-auto px-8 md:px-14 lg:px-24 -mt-24 relative z-20 pb-32">
 
-        {/* 🏆 Top Tier Holograms */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+        {/* 🏆 Feature List */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20">
           {leaderboard.slice(0, 3).map((user, idx) => (
-            <div key={user._id} className={`relative group p-8 rounded-[3rem] border transition-all duration-500 flex flex-col items-center text-center ${idx === 0 ? 'bg-[#1D1616] border-[#D84040]/30 shadow-2xl scale-105 z-10' : 'bg-white border-gray-100 shadow-sm md:mt-8'
-              }`}>
-              {idx === 0 && <div className="absolute top-0 right-0 w-32 h-32 bg-[#D84040]/10 blur-[60px] rounded-full"></div>}
-              <div className={`w-20 h-20 rounded-3xl overflow-hidden mb-6 relative p-1 ${idx === 0 ? 'bg-gradient-to-br from-[#D84040] to-orange-500' : 'bg-[#F1F5F9]'}`}>
-                <img src={user.imageUrl || "/default-avatar.png"} alt={user.name} className="w-full h-full object-cover rounded-2xl border-2 border-transparent" />
-                {idx === 0 && <div className="absolute inset-0 border-2 border-white/20 animate-pulse rounded-2xl"></div>}
-              </div>
-
-              <div className="space-y-1 mb-6">
-                <p className={`text-[10px] font-black uppercase tracking-[0.4em] ${idx === 0 ? 'text-[#D84040]' : 'text-gray-400'}`}>
-                  {idx === 0 ? 'PRIME_NODE' : idx === 1 ? 'VECTOR_ELITE' : 'APEX_ENTRY'}
-                </p>
-                <h3 className={`text-xl font-black uppercase italic tracking-tighter ${idx === 0 ? 'text-white' : 'text-gray-800'}`}>
-                  {user.name}
-                </h3>
-              </div>
-
-              <div className={`px-6 py-3 rounded-2xl font-black italic flex items-center gap-3 ${idx === 0 ? 'bg-white/5 text-white' : 'bg-gray-50 text-gray-800'}`}>
-                <Terminal size={14} className={idx === 0 ? 'text-[#D84040]' : 'text-gray-400'} />
-                <span>{user.totalScore || 0} <span className="text-[10px] opacity-50">PTS</span></span>
-              </div>
-
-              {idx === 0 && (
-                <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-[#D84040] text-white px-5 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest shadow-xl">
-                  RANK_01
-                </div>
-              )}
+            <div
+              key={user._id}
+              className="bg-white p-12 rounded-[4rem] border-4 border-[#B0E0E6]/20 shadow-xl flex flex-col items-center text-center transition-all hover:border-[#4B87F8]/50 hover:scale-[1.02] duration-500"
+            >
+              <div className="w-12 h-1 bg-[#4B87F8]/10 rounded-full mb-8"></div>
+              <p className="text-[10px] font-black uppercase tracking-[0.3em] text-[#4B87F8]/40 italic mb-2">Student Name</p>
+              <h3 className="text-2xl md:text-3xl font-black uppercase italic tracking-tighter leading-none text-[#4B87F8] whitespace-normal break-words w-full">
+                {user.name}
+              </h3>
             </div>
           ))}
         </div>
 
-        {/* 📋 Digital Registry Table */}
-        <div className="bg-white rounded-[2rem] md:rounded-[3rem] border border-gray-100 shadow-xl overflow-hidden">
-          <div className="p-6 md:p-10 border-b border-gray-100 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-            <div className="flex items-center gap-4">
-              <div className="w-2 h-2 rounded-full bg-[#1D1616] animate-pulse"></div>
-              <h2 className="text-lg md:text-xl font-black uppercase italic tracking-tighter">System_Registry_Logs</h2>
+        {/* Global Rankings Infrastructure */}
+        <div className="bg-white rounded-[4rem] border-4 border-[#4B87F8]/10 shadow-[40px_40px_80px_rgba(0,0,0,0.02)] overflow-hidden">
+          <div className="p-10 md:p-14 border-b-4 border-[#4B87F8]/5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6">
+            <div className="flex items-center gap-6">
+              <div className="w-3 h-12 bg-[#FFD700] rounded-full"></div>
+              <div className="space-y-1">
+                <h2 className="text-2xl md:text-3xl font-black uppercase italic tracking-tighter text-[#4B87F8]">Student Directory</h2>
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-[2px] bg-[#4B87F8]/20"></div>
+                  <span className="text-[10px] font-black uppercase text-[#4B87F8]/40 tracking-widest italic">Identity Sync Active</span>
+                </div>
+              </div>
             </div>
-            <div className="flex items-center gap-2 text-[9px] md:text-[10px] font-black text-gray-400 uppercase tracking-widest">
-              <span className="text-[#D84040]">NODE_HASH:</span> <span className="hidden xs:inline">0x8F2E...9A</span><span className="xs:hidden">0x8F...</span>
+            <div className="flex items-center gap-4 text-[10px] font-black text-[#4B87F8]/40 uppercase tracking-[0.4em] italic">
+              <Cpu size={16} /> Data Feed: Synchronized
             </div>
           </div>
 
-          <div className="overflow-x-auto overflow-y-hidden">
-            <table className="w-full text-left">
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-[#F8FAFC]">
-                  <th className="px-5 md:px-10 py-4 md:py-6 text-[9px] md:text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 italic">Pos</th>
-                  <th className="px-5 md:px-10 py-4 md:py-6 text-[9px] md:text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 italic">Identity_Core</th>
-                  <th className="px-5 md:px-10 py-4 md:py-6 text-[9px] md:text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 italic text-right">Score</th>
+                <tr className="bg-[#B0E0E6]/5">
+                  <th className="px-10 md:px-16 py-10 text-[11px] font-black uppercase tracking-[0.4em] text-[#4B87F8]/60 italic">Full Name</th>
+                  <th className="px-10 md:px-16 py-10 text-[11px] font-black uppercase tracking-[0.4em] text-[#4B87F8]/60 italic text-right">Identifier</th>
                 </tr>
               </thead>
               <tbody>
                 {leaderboard.map((user, index) => {
                   const isCurrentUser = user._id === userData?._id;
                   return (
-                    <tr key={user._id} className={`group border-b border-gray-50 last:border-0 hover:bg-[#F8FAFC] transition-colors ${isCurrentUser ? 'bg-blue-50/50' : ''}`}>
-                      <td className="px-5 md:px-10 py-4 md:py-6">
-                        <span className={`text-base md:text-lg font-black italic ${index < 3 ? 'text-[#D84040]' : 'text-gray-300'}`}>
-                          #{index + 1 < 10 ? `0${index + 1}` : index + 1}
-                        </span>
-                      </td>
-                      <td className="px-5 md:px-10 py-4 md:py-6">
-                        <div className="flex items-center gap-3 md:gap-5">
-                          <div className="relative w-10 h-10 md:w-12 md:h-12 flex-shrink-0">
-                            <img src={user.imageUrl || "/default-avatar.png"} alt="" className="w-full h-full object-cover rounded-xl grayscale group-hover:grayscale-0 transition-all duration-500" />
-                            {isCurrentUser && <div className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 bg-blue-500 border-2 border-white rounded-full"></div>}
-                          </div>
-                          <div className="min-w-0">
-                            <p className="text-xs md:text-sm font-black text-gray-800 uppercase tracking-tight flex items-center gap-2 truncate">
-                              {user.name}
-                              {isCurrentUser && <span className="hidden xs:inline bg-blue-100 text-blue-600 text-[8px] px-2 py-0.5 rounded-full flex-shrink-0">LOCAL_USER</span>}
-                            </p>
-                            <p className="text-[8px] md:text-[9px] font-bold text-gray-400 uppercase tracking-widest mt-0.5 truncate hidden xs:block">V_HASH: {user._id.slice(-8).toUpperCase()}</p>
-                          </div>
+                    <tr
+                      key={user._id}
+                      className={`group border-b-2 border-[#4B87F8]/5 last:border-0 hover:bg-[#B0E0E6]/10 transition-all duration-500
+                        ${isCurrentUser ? 'bg-[#4B87F8]/5' : ''}`}
+                    >
+                      <td className="px-10 md:px-16 py-10">
+                        <div className="flex items-center gap-5">
+                          {isCurrentUser && (
+                            <div className="w-2 h-2 bg-[#FFD700] rounded-full animate-pulse"></div>
+                          )}
+                          <p className={`text-xl md:text-2xl font-black uppercase italic tracking-tighter transition-colors ${isCurrentUser ? 'text-[#FFD700]' : 'text-[#4B87F8]'}`}>
+                            {user.name}
+                          </p>
+                          {isCurrentUser && (
+                            <span className="bg-[#FFD700] text-[#4B87F8] text-[8px] px-3 py-1 rounded-lg font-black uppercase tracking-widest italic shadow-sm ml-2">You</span>
+                          )}
                         </div>
                       </td>
-                      <td className="px-5 md:px-10 py-4 md:py-6 text-right">
-                        <div className="inline-flex flex-col items-end">
-                          <span className="text-base md:text-lg font-black italic text-gray-800 leading-none">{user.totalScore || 0}</span>
-                          <span className="text-[8px] md:text-[9px] font-black text-gray-300 uppercase leading-none mt-1 hidden xs:block">Sync_Points</span>
-                        </div>
+                      <td className="px-10 md:px-16 py-10 text-right">
+                        <span className="text-[10px] font-black text-[#4B87F8]/20 uppercase tracking-[0.4em] italic">Student</span>
                       </td>
                     </tr>
                   );
@@ -227,28 +208,25 @@ const Leaderboard = () => {
           </div>
         </div>
 
-        {/* 📟 Tactical Footer */}
-        <div className="mt-12 flex flex-col md:flex-row justify-between items-center gap-6">
-          <div className="flex items-center gap-6">
-            <button
-              onClick={() => navigate('/dashboard')}
-              className="px-10 py-4.5 bg-[#1D1616] text-white rounded-[1.5rem] font-black text-[10px] uppercase tracking-[0.3em] hover:bg-[#D84040] transition-all shadow-2xl shadow-black/20 flex items-center gap-3 group"
-            >
-              <ChevronLeft size={16} className="group-hover:-translate-x-1 transition-transform" />
-              Return_To_Base
-            </button>
-          </div>
+        {/* Tactical Footer Operations */}
+        <div className="mt-20 flex flex-col md:flex-row justify-between items-center gap-10">
+          <button
+            onClick={() => navigate('/dashboard')}
+            className="px-12 py-6 bg-[#4B87F8] text-white rounded-[2.5rem] font-black text-[11px] uppercase tracking-[0.4em] italic shadow-[20px_20px_0_0_#B0E0E6] hover:bg-[#FFD700] hover:text-[#4B87F8] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all flex items-center gap-5 group border-2 border-[#4B87F8]"
+          >
+            <ChevronLeft size={20} className="group-hover:-translate-x-2 transition-transform duration-500" />
+            Back to Dashboard
+          </button>
 
-          <div className="flex items-center gap-4 text-[9px] font-black text-gray-400 uppercase tracking-widest italic">
-            <div className="flex items-center gap-2">
-              <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
-              <span>Registry_Stable</span>
+          <div className="flex items-center gap-6 px-10 py-5 bg-[#B0E0E6]/10 rounded-[2rem] border-2 border-[#4B87F8]/5">
+            <div className="flex items-center gap-3">
+              <div className="w-3 h-3 rounded-full bg-green-500 animate-ping shadow-[0_0_10px_rgba(34,197,94,0.5)]"></div>
+              <span className="text-[10px] font-black text-[#4B87F8] uppercase tracking-[0.3em] italic">Active Sync</span>
             </div>
-            <div className="w-px h-3 bg-gray-200"></div>
-            <span>Protocol_Active</span>
+            <div className="w-[1px] h-4 bg-[#4B87F8]/20"></div>
+            <span className="text-[10px] font-black text-[#4B87F8]/40 uppercase tracking-widest italic tracking-tighter">Status: Connected</span>
           </div>
         </div>
-
       </main>
 
       <Footer />
@@ -257,5 +235,3 @@ const Leaderboard = () => {
 };
 
 export default Leaderboard;
-
-

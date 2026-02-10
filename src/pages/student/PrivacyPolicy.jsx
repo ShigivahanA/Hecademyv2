@@ -2,7 +2,8 @@ import React, { useEffect, useState } from "react";
 import Footer from "../../components/student/Footer";
 import Loading from "../../components/student/Loading";
 import { useNavigate } from "react-router-dom";
-import { Lock, ShieldCheck, Eye, Database, Globe, UserCheck } from "lucide-react";
+import { Lock, ShieldCheck, Eye, Database, Globe, UserCheck, ChevronRight, Sparkles, Cpu } from "lucide-react";
+import { motion } from "framer-motion";
 
 const PrivacyPolicy = () => {
   const [loading, setLoading] = useState(true);
@@ -10,237 +11,190 @@ const PrivacyPolicy = () => {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    const timer = setTimeout(() => setLoading(false), 1500);
+    const timer = setTimeout(() => setLoading(false), 1000);
     return () => clearTimeout(timer);
   }, []);
 
   if (loading) return <Loading />;
 
   return (
-    <div className="bg-[#F5F5F7] min-h-screen">
-      <div className="relative md:px-36 px-8 py-20 text-left">
+    <div className="bg-[#B0E0E6]/10 min-h-screen flex flex-col selection:bg-[#4B87F8]/10 selection:text-[#4B87F8]">
 
-        {/* Environment Header */}
-        <div className="flex flex-col gap-2 mb-20 border-b-4 border-[#1D1616] pb-10">
-          <div className="flex items-center gap-3">
-            <span className="w-2 h-2 bg-[#D84040]"></span>
-            <span className="text-[10px] font-black uppercase tracking-[0.5em] text-[#1D1616]/40">SECURITY_CLEARANCE // PRIVACY_DEPT</span>
+      <div className="flex-grow relative md:px-36 px-6 py-16 lg:py-24 text-left overflow-hidden">
+
+        {/* Backdrop Element */}
+        <div className="absolute top-0 right-0 w-1/3 h-full bg-[#4B87F8]/5 -skew-x-12 translate-x-1/2 pointer-events-none"></div>
+
+        {/* 🏔️ Page Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="flex flex-col gap-4 mb-20 border-b-2 border-[#4B87F8]/10 pb-12"
+        >
+          <div className="flex items-center gap-4">
+            <div className="w-10 h-1 bg-[#FFD700] rounded-full"></div>
+            <span className="text-[10px] font-black uppercase tracking-[0.4em] text-[#4B87F8] italic">Our Promises</span>
           </div>
-          <h1 className="text-4xl md:text-7xl font-black uppercase italic tracking-tighter text-[#1D1616] leading-none">
-            DATA_<span className="text-[#D84040]">PROTECTION</span>
+          <h1 className="text-4xl md:text-7xl font-black uppercase italic tracking-tighter text-[#4B87F8] leading-none">
+            Privacy <span className="text-[#FFD700]">Policy</span>
           </h1>
-          <div className="flex items-center gap-2 mt-4">
-            <span onClick={() => navigate("/")} className="text-[10px] font-black uppercase text-[#D84040] cursor-pointer hover:underline">ROOT_DIR</span>
-            <span className="text-[10px] font-black opacity-20">/</span>
-            <span className="text-[10px] font-black uppercase opacity-60">PRIVACY_PROTOCOL_V.2</span>
+          <div className="flex items-center gap-3 mt-4 text-[10px] font-black uppercase tracking-widest text-[#4B87F8]/40">
+            <span onClick={() => navigate("/")} className="hover:text-[#4B87F8] cursor-pointer transition-colors text-[#4B87F8]">Home</span>
+            <span>/</span>
+            <span className="text-[#4B87F8] italic">Safety Rules</span>
           </div>
-        </div>
+        </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16">
 
-          {/* Main Legal Console */}
-          <div className="lg:col-span-8 space-y-12">
+          {/* 📄 Main Content Hub */}
+          <div className="lg:col-span-8 space-y-16">
 
-            {/* Meta Info Block */}
-            <div className="bg-white border-2 border-[#1D1616] p-6 shadow-[8px_8px_0_0_rgba(29,22,22,0.05)] mb-12">
-              <div className="flex flex-wrap gap-8 items-center">
-                <div className="flex flex-col">
-                  <span className="text-[8px] font-black uppercase tracking-widest text-[#1D1616]/40">VERSION_HASH</span>
-                  <span className="text-[10px] font-black text-[#1D1616]">0X_8E1616_PRIV</span>
-                </div>
-                <div className="flex flex-col">
-                  <span className="text-[8px] font-black uppercase tracking-widest text-[#1D1616]/40">LAST_SYNCHRONIZED</span>
-                  <span className="text-[10px] font-black text-[#D84040]">OCTOBER_2025</span>
-                </div>
-                <div className="flex flex-col">
-                  <span className="text-[8px] font-black uppercase tracking-widest text-[#1D1616]/40">ENCRYPTION_LAYER</span>
-                  <span className="text-[10px] font-black text-green-600">AES_256_STABLE</span>
+            {/* Policy Info */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.98 }}
+              animate={{ opacity: 1, scale: 1 }}
+              className="bg-white border-2 border-[#4B87F8]/5 p-8 rounded-3xl shadow-[12px_12px_0_0_#4B87F805] flex flex-wrap gap-12 items-center"
+            >
+              <div className="flex flex-col gap-1">
+                <span className="text-[8px] font-black uppercase tracking-widest text-[#4B87F8]/40 italic">Version</span>
+                <span className="text-xs font-black text-[#4B87F8]">V.2.0 ACTIVE</span>
+              </div>
+              <div className="flex flex-col gap-1">
+                <span className="text-[8px] font-black uppercase tracking-widest text-[#4B87F8]/40 italic">Last Updated</span>
+                <span className="text-xs font-black text-[#4B87F8]">OCT_2025</span>
+              </div>
+              <div className="flex flex-col gap-1">
+                <span className="text-[8px] font-black uppercase tracking-widest text-[#4B87F8]/40 italic">Status</span>
+                <div className="flex items-center gap-2">
+                  <div className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></div>
+                  <span className="text-xs font-black text-green-600 uppercase">Secure</span>
                 </div>
               </div>
-            </div>
+            </motion.div>
 
-            {/* Intro Module */}
-            <section className="border-l-4 border-[#D84040] pl-8">
-              <p className="text-sm md:text-base font-bold text-gray-400 uppercase leading-loose text-justify">
-                At HECADEMY, YOUR PRIVACY IS OUR TOP PRIORITY. THIS PRIVACY POLICY EXPLAINS HOW WE COLLECT, USE, AND PROTECT YOUR PERSONAL INFORMATION WHEN YOU INTERACT WITH OUR WEBSITE, MOBILE APPLICATION, AND SERVICES. WE ARE COMMITTED TO TRANSPARENCY AND ENSURING THAT YOU HAVE FULL CONTROL OVER YOUR DATA REPOSITORIES.
+            {/* Introduction */}
+            <section className="border-l-4 border-[#FFD700] pl-8">
+              <p className="text-base md:text-lg font-bold text-[#4B87F8]/60 uppercase leading-relaxed text-justify italic">
+                Keeping your data safe is our main goal. This page explains how we collect and use your information. We want to be clear so you feel safe using Hecademy.
               </p>
             </section>
 
-            {/* 01. COLLECTION_PARAM */}
-            <section>
-              <div className="flex items-center gap-4 mb-8">
-                <span className="text-[#D84040] font-black italic text-xl">01 //</span>
-                <h2 className="text-2xl font-black uppercase italic text-[#1D1616]">COLLECTION_PARAM</h2>
-                <div className="h-px flex-grow bg-[#1D1616]/10"></div>
+            {/* Section 01: What We Collect */}
+            <section className="space-y-10">
+              <div className="flex items-center gap-6">
+                <span className="text-3xl font-black italic text-[#4B87F8]/20">01</span>
+                <h2 className="text-2xl font-black uppercase italic text-[#4B87F8] tracking-tighter">What We Collect</h2>
+                <div className="h-0.5 flex-grow bg-[#4B87F8]/5 rounded-full"></div>
               </div>
-              <div className="space-y-6">
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
                 {[
-                  { label: "ACCOUNT_INFO", desc: "NAME, EMAIL, PROFILE PHOTO, AND AUTHENTICATION DETAILS USED FOR REGISTRATION." },
-                  { label: "COURSE_TELEMETRY", desc: "PROGRESS, QUIZ RESULTS, WATCH TIME, AND CERTIFICATION RECORDS." },
-                  { label: "DEVICE_METRICS", desc: "BROWSER TYPE, IP ADDRESS, DEVICE IDENTIFIERS, AND ACCESS LOGS." },
-                  { label: "TRANS_DATA", desc: "SECURE PAYMENT PROCESSING VIA THIRD-PARTY VENDORS (NO CARD DATA STORED)." }
+                  { label: "Your Profile", desc: "Names and emails you use to join Hecademy." },
+                  { label: "Your Progress", desc: "Your scores, course history, and certificates." },
+                  { label: "Browser Info", desc: "Information about the device you use to learn." },
+                  { label: "Payment Info", desc: "Secure details for any courses you buy." }
                 ].map((item, i) => (
-                  <div key={i} className="flex gap-6 items-start group">
-                    <div className="w-1.5 h-1.5 bg-[#D84040] mt-2 group-hover:scale-150 transition-transform"></div>
-                    <div className="flex flex-col">
-                      <span className="text-[10px] font-black uppercase text-[#1D1616] tracking-widest">{item.label}</span>
-                      <p className="text-[11px] font-bold text-gray-400 uppercase leading-relaxed mt-1">{item.desc}</p>
+                  <div key={i} className="bg-white p-6 rounded-2xl border border-[#4B87F8]/5 group hover:border-[#4B87F8]/20 transition-all">
+                    <div className="flex items-center gap-4 mb-2">
+                      <div className="w-2 h-2 rounded-full bg-[#FFD700] group-hover:scale-125 transition-transform"></div>
+                      <span className="text-[10px] font-black uppercase text-[#4B87F8] tracking-widest">{item.label}</span>
                     </div>
+                    <p className="text-[11px] font-bold text-[#4B87F8]/40 uppercase italic leading-relaxed">{item.desc}</p>
                   </div>
                 ))}
               </div>
             </section>
 
-            {/* 02. USAGE_PROTOCOLS */}
-            <section className="bg-white border-2 border-[#1D1616]/5 p-8 relative">
-              <div className="absolute top-0 right-0 p-4 opacity-5">
-                <Eye className="w-16 h-16" />
+            {/* Section 02: How We Use It */}
+            <section className="bg-[#4B87F8] rounded-[2.5rem] p-10 md:p-14 text-white relative overflow-hidden group shadow-2xl shadow-[#4B87F8]/20">
+              <div className="absolute top-0 right-0 p-10 opacity-10 group-hover:rotate-12 transition-transform duration-1000">
+                <ShieldCheck size={120} />
               </div>
-              <div className="flex items-center gap-4 mb-8">
-                <span className="text-[#D84040] font-black italic text-xl">02 //</span>
-                <h2 className="text-2xl font-black uppercase italic text-[#1D1616]">USAGE_PROTOCOLS</h2>
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-[11px] font-bold text-gray-400 uppercase">
-                <div className="flex gap-4">
-                  <ShieldCheck className="w-5 h-5 text-[#D84040] shrink-0" />
-                  <p>TO PERSONALIZE YOUR DASHBOARD AND LEARNING RECOMMENDATIONS VIA SYNAPTIC MAPPING.</p>
+              <div className="relative z-10 space-y-10">
+                <div className="flex items-center gap-4">
+                  <span className="text-3xl font-black italic text-[#FFD700]">02</span>
+                  <h2 className="text-2xl font-black uppercase italic tracking-tighter">How We Use It</h2>
                 </div>
-                <div className="flex gap-4">
-                  <Globe className="w-5 h-5 text-[#D84040] shrink-0" />
-                  <p>TO ANALYZE PROGRESS AND AWARD VERIFIABLE CERTIFICATES UPON MODULE COMPLETION.</p>
-                </div>
-                <div className="flex gap-4">
-                  <Database className="w-5 h-5 text-[#D84040] shrink-0" />
-                  <p>TO IMPROVE PLATFORM PERFORMANCE, STABILITY, AND OVERALL KERNEL EFFICIENCY.</p>
-                </div>
-                <div className="flex gap-4">
-                  <Lock className="w-5 h-5 text-[#D84040] shrink-0" />
-                  <p>TO ENSURE SYSTEM SECURITY AND PREVENT UNAUTHORIZED DATA BREACHES.</p>
-                </div>
-              </div>
-            </section>
-
-            {/* Additional Sections Container */}
-            <div className="space-y-16 pt-8">
-              {[
-                { id: "03", title: "TRACKING_METRICS", content: "HECADEMY USES COOKIES AND ANALYTICS TOOLS TO GATHER INSIGHTS INTO PLATFORM USAGE. COOKIES HELP US REMEMBER PREFERENCES AND MAINTAIN ACTIVE SESSIONS." },
-                { id: "04", title: "DATA_NODE_SHARING", content: "WE NEVER SELL OR RENT YOUR INFORMATION. DATA SHARING ONLY OCCURS WITH TRUSTED SERVICE PROVIDERS OR WHEN LEGALLY MANDATED BY GOVERNMENT UPLINK." },
-                { id: "05", title: "RETENTION_POLICY", content: "DATA IS RETAINED ONLY AS LONG AS NECESSARY FOR OPERATIONAL CONTINUITY. INACTIVE ACCOUNTS ARE SECURELY PURGED FROM OUR REPOSITORIES AFTER SPECIFIED PERIODS." },
-                { id: "06", title: "SECURITY_INTEGRITY", content: "HTTPS ENCRYPTION, SECURED APIS, AND PERIODIC AUDITS ARE STANDARD. WHILE WE FOLLOW ELITE STANDARDS, WE RECOMMEND UNIQUE PASSWORDS AND MFA ACTIVATION." }
-              ].map((section, idx) => (
-                <section key={idx}>
-                  <div className="flex items-center gap-4 mb-4">
-                    <span className="text-[#D84040] font-black italic text-sm">{section.id} //</span>
-                    <h3 className="text-lg font-black uppercase italic text-[#1D1616]">{section.title}</h3>
-                  </div>
-                  <p className="text-[11px] font-bold text-gray-400 uppercase leading-loose border-l-2 border-[#1D1616]/10 pl-6">
-                    {section.content}
-                  </p>
-                </section>
-              ))}
-            </div>
-
-            {/* Rights Module */}
-            <section className="bg-[#1D1616] p-10 text-white shadow-[12px_12px_0_0_#D84040]">
-              <div className="flex flex-col md:flex-row gap-8 items-center justify-between">
-                <div className="flex items-center gap-6">
-                  <div className="w-16 h-16 flex items-center justify-center border-2 border-[#D84040] text-[#D84040]">
-                    <UserCheck className="w-8 h-8" />
-                  </div>
-                  <div>
-                    <h2 className="text-2xl font-black uppercase italic tracking-tighter">USER_RIGHTS</h2>
-                    <p className="text-[9px] font-black uppercase tracking-widest opacity-40">SOVEREIGN_DATA_CONTROL</p>
-                  </div>
-                </div>
-                <div className="space-y-2 text-[10px] font-black uppercase text-right opacity-60">
-                  <p>ACCESS // REVIEW</p>
-                  <p>CORRECT // DELETE</p>
-                  <p>OPT_OUT // EXPORT</p>
-                </div>
-              </div>
-              <div className="mt-8 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-6">
-                <p className="text-[11px] font-bold uppercase text-[#EEEEEE] max-w-md">
-                  TO EXERCISE THESE RIGHTS, ESTABLISH UPLINK VIA <span className="text-[#D84040]">PRIVACY@HECADEMY.COM</span>. RESPONSE LATENCY: 7 BUSINESS DAYS.
-                </p>
-                <button className="px-6 py-2 border-2 border-white text-[9px] font-black uppercase hover:bg-white hover:text-[#1D1616] transition-all">
-                  INIT_REQUEST
-                </button>
-              </div>
-            </section>
-
-          </div>
-
-          {/* Sidebar Telemetry */}
-          <div className="lg:col-span-4 space-y-12">
-
-            {/* Status Card */}
-            <div className="p-8 border-4 border-[#1D1616] bg-white sticky top-24">
-              <div className="flex flex-col gap-6">
-                <div className="flex items-center justify-between border-b-2 border-[#1D1616] pb-4">
-                  <span className="text-[10px] font-black uppercase tracking-widest text-[#1D1616]">STATUS</span>
-                  <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-black text-green-600 uppercase">ENFORCED</span>
-                    <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
-                  </div>
-                </div>
-
-                <div className="space-y-4">
-                  <div className="flex flex-col">
-                    <span className="text-[8px] font-black uppercase text-[#1D1616]/40 mb-1">COMPLIANCE_LEVEL</span>
-                    <div className="h-2 w-full bg-[#1D1616]/5 flex">
-                      <div className="h-full w-[95%] bg-[#D84040]"></div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+                  {[
+                    { icon: <Sparkles size={18} />, text: "Recommending courses you might like." },
+                    { icon: <Database size={18} />, text: "Sending you earned certificates." },
+                    { icon: <Cpu size={18} />, text: "Making the website work faster for you." },
+                    { icon: <Lock size={18} />, text: "Keeping your account and data safe." }
+                  ].map((item, i) => (
+                    <div key={i} className="flex gap-4 items-start">
+                      <div className="w-8 h-8 rounded-lg bg-white/20 flex items-center justify-center text-[#FFD700] group-hover:bg-[#FFD700] group-hover:text-[#4B87F8] transition-all">
+                        {item.icon}
+                      </div>
+                      <p className="text-[11px] font-bold uppercase tracking-widest text-[#FFFFFF]/80 leading-relaxed italic">{item.text}</p>
                     </div>
-                  </div>
-                  <div className="flex flex-col">
-                    <span className="text-[8px] font-black uppercase text-[#1D1616]/40 mb-1">ENCRYPTION_INDEX</span>
-                    <div className="h-2 w-full bg-[#1D1616]/5 flex">
-                      <div className="h-full w-full bg-[#1D1616]"></div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="pt-4 border-t-2 border-dashed border-[#1D1616]/10">
-                  <p className="text-[9px] font-black uppercase leading-tight opacity-60 mb-4">
-                    REGULATORY_FRAMEWORK: <br />
-                    GDPR // CCPA // ISO_27001 <br />
-                    VERIFIED_BY: CORE_AUDIT
-                  </p>
-
-                  <div className="flex flex-col gap-2">
-                    <div className="px-3 py-1 bg-[#1D1616] text-white text-[8px] font-black uppercase tracking-widest w-fit">
-                      TRUST_INDEX: 9.9/10
-                    </div>
-                    <div className="px-3 py-1 bg-[#D84040] text-white text-[8px] font-black uppercase tracking-widest w-fit">
-                      FAILSAFE: ACTIVE
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Industrial Decal */}
-            <div className="flex flex-col gap-2 opacity-10">
-              {[...Array(6)].map((_, i) => (
-                <div key={i} className="flex gap-1">
-                  {[...Array(20)].map((_, j) => (
-                    <div key={j} className="w-1.5 h-1.5 border border-[#1D1616]"></div>
                   ))}
                 </div>
-              ))}
+              </div>
+            </section>
+
+          </div>
+
+          {/* 📡 Sidebar View */}
+          <div className="lg:col-span-4 space-y-10">
+
+            <div className="bg-white rounded-[2rem] p-10 border-2 border-[#4B87F8]/5 shadow-[16px_16px_0_0_#4B87F805] sticky top-24 space-y-8">
+              <div className="flex items-center justify-between border-b-2 border-[#4B87F8]/5 pb-6">
+                <div className="space-y-1">
+                  <span className="text-[9px] font-black uppercase tracking-widest text-[#4B87F8]/40 italic">Our Health</span>
+                  <h3 className="text-xl font-black italic uppercase text-[#4B87F8] tracking-tighter">Safety Status</h3>
+                </div>
+                <div className="w-12 h-12 rounded-xl bg-[#B0E0E6]/20 flex items-center justify-center text-[#4B87F8]">
+                  <ShieldCheck size={24} />
+                </div>
+              </div>
+
+              <div className="space-y-6">
+                {[
+                  { label: "Trust Score", val: "95%", color: "bg-[#4B87F8]" },
+                  { label: "Safety Level", val: "A+", color: "bg-[#FFD700]" }
+                ].map((item, i) => (
+                  <div key={i} className="space-y-2">
+                    <div className="flex justify-between text-[9px] font-black uppercase tracking-widest text-[#4B87F8]/40 italic">
+                      <span>{item.label}</span>
+                      <span>{item.val}</span>
+                    </div>
+                    <div className="h-1.5 w-full bg-[#4B87F8]/5 rounded-full overflow-hidden">
+                      <div className={`h-full ${item.color} w-full`} style={{ width: item.val === 'A+' ? '100%' : '95%' }}></div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="pt-6 border-t border-[#4B87F8]/5 space-y-4">
+                <p className="text-[10px] font-black uppercase italic text-[#4B87F8]/40 leading-relaxed tracking-widest">
+                  Global Rules: <br /> GDPR // ISO_27001
+                </p>
+                <div className="flex gap-2">
+                  <div className="px-3 py-1 bg-[#4B87F8] text-white text-[8px] font-black uppercase rounded-lg">TRUSTED</div>
+                  <div className="px-3 py-1 bg-[#FFD700] text-[#4B87F8] text-[8px] font-black uppercase rounded-lg">SECURE</div>
+                </div>
+              </div>
             </div>
 
           </div>
 
         </div>
 
-        {/* Closing Agreement */}
-        <div className="mt-32 p-10 border-4 border-[#1D1616] border-dashed text-center">
-          <p className="text-[10px] font-black uppercase text-[#1D1616] opacity-40 leading-relaxed max-w-2xl mx-auto">
-            BY USING HECADEMY, THE USER ACKNOWLEDGES COMPLETE COMPREHENSION AND ACCEPTANCE OF THESE DATA PROTOCOLS. MISSION CONTINUITY REQUIRES SYNCHRONIZATION WITH THESE STANDARDS.
+        {/* Final Note */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          className="mt-32 p-12 border-2 border-dashed border-[#4B87F8]/20 rounded-[3rem] text-center"
+        >
+          <p className="text-[10px] md:text-xs font-black uppercase italic text-[#4B87F8]/30 max-w-2xl mx-auto leading-relaxed tracking-widest">
+            By using Hecademy, you agree to these safety rules. We update this page often to keep you safe.
           </p>
-        </div>
+        </motion.div>
 
       </div>
+
       <Footer />
     </div>
   );

@@ -1,17 +1,31 @@
-import React, { useContext } from 'react';
+import React, { useContext, useState, useRef, useEffect } from 'react';
 import { assets } from '../../assets/assets';
 import { Link, useLocation } from 'react-router-dom';
 import { AppContext } from '../../context/AppContext';
-import { useClerk, UserButton, useUser } from '@clerk/clerk-react';
 import { toast } from "../../context/ToastContext";
 import axios from 'axios';
-import { Radio, Terminal, Cpu, Database, Activity, ShieldCheck } from 'lucide-react';
+import { Terminal, Cpu, Activity, ShieldCheck, User, LogOut, UserCircle, LayoutDashboard, Code, Sparkles, BookOpen, Trophy, Compass, Search } from 'lucide-react';
 
 const Navbar = () => {
   const location = useLocation();
-  const { backendUrl, isEducator, setIsEducator, navigate, getToken } = useContext(AppContext);
-  const { openSignIn, loaded } = useClerk();
-  const { user, isLoaded } = useUser();
+  const { backendUrl, isEducator, setIsEducator, navigate, getToken, userData, logout, token, loadingUser } = useContext(AppContext);
+  const [showUserMenu, setShowUserMenu] = useState(false);
+  const desktopMenuRef = useRef(null);
+  const mobileMenuRef = useRef(null);
+
+  // 🖱️ Close menu when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      const isOutsideDesktop = desktopMenuRef.current && !desktopMenuRef.current.contains(event.target);
+      const isOutsideMobile = mobileMenuRef.current && !mobileMenuRef.current.contains(event.target);
+
+      if (isOutsideDesktop && isOutsideMobile) {
+        setShowUserMenu(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   const becomeEducator = async () => {
     try {
@@ -32,172 +46,198 @@ const Navbar = () => {
     }
   };
 
+  const handleLogout = () => {
+    logout();
+    setShowUserMenu(false);
+  };
+
+  // 🧭 Link Config
+  const studentLinks = [
+    { name: 'Code Editor', path: '/code-editor', icon: Code },
+    { name: 'Dashboard', path: '/dashboard', icon: LayoutDashboard },
+    { name: 'Profile', path: '/profile', icon: UserCircle },
+  ];
+
   return (
-    <div
-      className="w-full h-20 py-3 px-6 sm:px-10 md:px-14 lg:px-20 flex items-center justify-between border-b-[2.5px] transition-all duration-300 relative z-[100]"
-      style={{
-        backgroundColor: '#1D1616',
-        borderBottomColor: '#EEEEEE',
-        boxShadow: '0 4px 0 0 #D84040'
-      }}
-    >
-      {/* 📟 Tactical Brand Node */}
-      <div
-        className="flex items-center gap-5 group cursor-pointer"
-        onClick={() => navigate('/')}
-      >
-        <div className="relative">
-          {/* Animated Glow Halo */}
-          <div className="absolute inset-[-8px] bg-[#D84040]/10 blur-xl rounded-sm opacity-0 group-hover:opacity-100 transition-all duration-700"></div>
+    <nav className="w-full bg-[#B0E0E6] border-b-4 border-[#4B87F8] shadow-[0_4px_0_0_#FFD700] relative z-[1000]">
+      <div className="max-w-[1440px] mx-auto h-20 px-6 md:px-12 flex items-center justify-between">
 
-          {/* logo Housing: High-Fidelity Industrial Frame */}
-          <div className="relative bg-[#0F0A0A] p-2.5 border border-[#EEEEEE]/30 shadow-[4px_4px_0_0_#EEEEEE] group-hover:shadow-none group-hover:translate-x-1 group-hover:translate-y-1 transition-all duration-300 overflow-hidden">
-            <img src={assets.logo} alt="Logo" className="w-24 md:w-32 brightness-0 invert group-hover:scale-110 transition-transform duration-500" />
+        {/* 🚀 Brand & Platform Label */}
+        <div
+          className="flex items-center gap-6 cursor-pointer group"
+          onClick={() => navigate('/')}
+        >
+          <img src={assets.logo} alt="Logo" className="w-[120px] md:w-[140px] transition-transform duration-500 group-hover:scale-105" />
 
-            {/* High-Frequency Scanline Overlay */}
-            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#D84040]/10 to-transparent w-full h-[40%] animate-scan opacity-40 pointer-events-none"></div>
-
-            {/* Corner Accents */}
-            <div className="absolute top-0 left-0 w-1 h-1 border-t border-l border-[#D84040]"></div>
-            <div className="absolute bottom-0 right-0 w-1 h-1 border-b border-r border-[#D84040]"></div>
+          <div className="hidden lg:flex items-center gap-3 border-l border-gray-100 pl-6">
+            <div className="w-2 h-2 rounded-full bg-[#FFD700] shadow-[0_0_10px_#FFD70044]"></div>
+            <span className="text-[10px] font-black text-[#FFFFFF] uppercase tracking-[0.4em] italic">Hecademy_Core</span>
           </div>
         </div>
 
-        <div className="hidden lg:flex flex-col border-l border-white/5 pl-5">
+        {/* 🧭 Desktop Actions Matrix */}
+        <div className="hidden md:flex items-center gap-10">
+
+          {/* Navigation Links */}
           <div className="flex items-center gap-2">
-            <div className="w-1.5 h-1.5 rounded-full bg-[#D84040] animate-pulse shadow-[0_0_8px_#D84040]"></div>
-            <span className="text-[10px] font-black text-[#D84040] uppercase tracking-[0.4em] italic leading-none">Hecademy_OS</span>
+            {userData && !isEducator && studentLinks.map((link) => (
+              <Link
+                key={link.path}
+                to={link.path}
+                className={`group relative px-5 py-2 text-[11px] font-black uppercase tracking-widest transition-all duration-300 flex items-center gap-2.5 ${location.pathname === link.path ? 'text-[#FFD700]' : 'text-gray-400 hover:text-gray-900'
+                  }`}
+              >
+                <link.icon size={15} className={`transition-colors ${location.pathname === link.path ? 'text-[#FFD700]' : 'text-gray-300 group-hover:text-gray-900'}`} />
+                {link.name}
+                <div className={`absolute -bottom-7 left-0 w-full h-[3px] bg-[#FFD700] transition-transform duration-500 origin-left ${location.pathname === link.path ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'}`}></div>
+              </Link>
+            ))}
           </div>
-          <div className="flex items-center gap-3 mt-1.5">
-            <span className="text-[7px] font-bold text-white/30 uppercase tracking-[0.2em] leading-none">CORE_LINK: STABLE</span>
-            <div className="w-[1px] h-2 bg-white/10"></div>
-            <span className="text-[7px] font-bold text-[#D84040]/50 uppercase tracking-[0.2em] leading-none">v1.0.57</span>
+
+          <div className="w-px h-6 bg-gray-100"></div>
+
+          {/* User / Auth Section */}
+          <div className="flex items-center gap-6">
+            {loadingUser ? (
+              <div className="w-10 h-10 rounded-full bg-gray-50 animate-pulse"></div>
+            ) : token && userData ? (
+              <div className="relative" ref={desktopMenuRef}>
+                <button
+                  onClick={() => setShowUserMenu(!showUserMenu)}
+                  className="flex items-center gap-3 group"
+                >
+                  <div className="flex flex-col items-end mr-1 hidden xl:flex">
+                    <span className="text-[10px] font-black text-gray-900 uppercase tracking-tighter">{userData.name.split(' ')[0]}</span>
+                    <span className="text-[7px] font-bold text-[#FFFFFF] uppercase tracking-widest">Premium_Student</span>
+                  </div>
+                  <div className="relative w-11 h-11 transition-all duration-300 group-hover:p-0.5">
+                    <div className="absolute inset-0 bg-gradient-to-tr from-[#FFD700] to-[#4B87F8] rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    <div className="relative w-full h-full bg-white rounded-[1.1rem] border-2 border-gray-100 p-0.5 overflow-hidden transition-all duration-300 group-hover:rounded-2xl">
+                      {userData.imageUrl ? (
+                        <img src={userData.imageUrl} alt="" className="w-full h-full object-cover rounded-[0.9rem] group-hover:rounded-xl" />
+                      ) : (
+                        <div className="w-full h-full bg-gray-50 flex items-center justify-center text-gray-400">
+                          <User size={20} />
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </button>
+
+                {/* 🎀 Registry Dropdown */}
+                {showUserMenu && (
+                  <div className="absolute top-full right-0 mt-4 w-60 bg-white border border-gray-100 shadow-[20px_20px_60px_rgba(0,0,0,0.05)] rounded-2xl z-[1100] animate-in fade-in slide-in-from-top-2 duration-300 overflow-hidden">
+                    <div className="p-5 border-b border-gray-50 bg-gray-50/50">
+                      <p className="text-[10px] font-black text-gray-900 uppercase tracking-widest truncate">{userData.name}</p>
+                      <p className="text-[8px] font-bold text-gray-400 uppercase tracking-widest mt-1 truncate">{userData.email}</p>
+                    </div>
+
+                    <div className="p-2">
+                      {isEducator && (
+                        <button
+                          onClick={becomeEducator}
+                          className="flex items-center gap-3 w-full px-4 py-3 text-[10px] font-black text-[#FFD700] uppercase tracking-widest hover:bg-[#FFD700]/05 transition-colors rounded-xl mb-1"
+                        >
+                          <Terminal size={14} />
+                          Teaching Centre
+                        </button>
+                      )}
+                      <Link
+                        to="/profile"
+                        onClick={() => setShowUserMenu(false)}
+                        className="flex items-center gap-3 w-full px-4 py-3 text-[10px] font-black text-gray-600 uppercase tracking-widest hover:bg-gray-50 transition-colors rounded-xl mb-1"
+                      >
+                        <UserCircle size={14} />
+                        Account
+                      </Link>
+                      <button
+                        onClick={handleLogout}
+                        className="flex items-center gap-3 w-full px-4 py-3 text-[10px] font-black text-red-500 uppercase tracking-widest hover:bg-red-50 transition-colors rounded-xl"
+                      >
+                        <LogOut size={14} />
+                        Logout
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <button
+                onClick={() => navigate('/login')}
+                className="group relative px-10 py-3 bg-[#FFD700] text-white text-[11px] font-black uppercase tracking-[0.3em] italic rounded-xl overflow-hidden shadow-[8px_8px_0_0_#4B87F8] hover:shadow-none hover:translate-x-1 hover:translate-y-1 transition-all"
+              >
+                <span className="relative z-10 flex items-center gap-3">
+                  <ShieldCheck size={14} />
+                  Hecademy_Login
+                </span>
+                <div className="absolute inset-0 bg-white/10 -translate-x-full group-hover:translate-x-0 transition-transform duration-500"></div>
+              </button>
+            )}
           </div>
         </div>
-      </div>
 
-      {/* 🧭 Central Navigation Matrix */}
-      <div className="hidden md:flex items-center gap-12">
-        <div className="flex items-center gap-10">
-          {user && (
-            <div className="flex items-center gap-8">
-              {isEducator ? (
-                <button
-                  onClick={becomeEducator}
-                  className="group relative px-6 py-2 bg-transparent text-[#EEEEEE] text-[11px] font-black uppercase tracking-[0.3em] overflow-hidden transition-all"
-                >
-                  <span className="relative z-10 flex items-center gap-2 group-hover:text-white transition-colors">
-                    <Database size={12} className="text-[#D84040]" />
-                    Command_Deck
-                  </span>
-                  <div className="absolute bottom-0 left-0 w-full h-[2px] bg-[#D84040] scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></div>
-                </button>
-              ) : (
-                <div className="flex items-center gap-10">
+        {/* 📱 Mobile Interface */}
+        <div className='md:hidden flex items-center gap-4'>
+          {token && userData ? (
+            <div className="relative" ref={mobileMenuRef}>
+              <button
+                onClick={() => setShowUserMenu(!showUserMenu)}
+                className="w-10 h-10 rounded-xl border-2 border-gray-100 bg-white shadow-sm p-0.5 overflow-hidden"
+              >
+                {userData.imageUrl ? (
+                  <img src={userData.imageUrl} alt="" className="w-full h-full object-cover rounded-lg" />
+                ) : (
+                  <User size={18} className="text-gray-400 mx-auto mt-1.5" />
+                )}
+              </button>
+
+              {showUserMenu && (
+                <div className="absolute top-full right-0 mt-3 w-52 bg-white shadow-2xl rounded-2xl border border-gray-100 p-2 z-[1100] animate-in fade-in slide-in-from-top-2">
+                  <div className="p-3 border-b border-gray-50 flex items-center gap-2">
+                    <div className="w-1.5 h-1.5 rounded-full bg-[#FFD700]"></div>
+                    <p className="text-[9px] font-black text-gray-900 uppercase truncate">{userData.name.split(' ')[0]}</p>
+                  </div>
+                  <div className="py-1">
+                    {userData && !isEducator && studentLinks.map(link => (
+                      <Link key={link.path} to={link.path} onClick={() => setShowUserMenu(false)} className="flex items-center gap-3 px-4 py-3 text-[10px] font-bold text-gray-400 hover:text-[#FFD700] hover:bg-gray-50 rounded-xl transition-all uppercase tracking-widest">
+                        <link.icon size={14} /> {link.name}
+                      </Link>
+                    ))}
+                    {isEducator && (
+                      <button
+                        onClick={() => { becomeEducator(); setShowUserMenu(false); }}
+                        className="flex items-center gap-3 w-full px-4 py-3 text-[10px] font-bold text-[#FFD700] hover:bg-gray-50 rounded-xl transition-all uppercase tracking-widest"
+                      >
+                        <Terminal size={14} /> Teaching Centre
+                      </button>
+                    )}
+                  </div>
                   <Link
-                    to="/code-editor"
-                    className={`group relative py-1 text-[11px] font-black uppercase tracking-[0.3em] transition-all flex items-center gap-2`}
-                    style={{ color: location.pathname === '/code-editor' ? '#D84040' : '#EEEEEE' }}
+                    to="/profile"
+                    onClick={() => setShowUserMenu(false)}
+                    className="flex items-center gap-3 w-full px-4 py-3 text-[10px] font-black text-gray-600 uppercase tracking-widest hover:bg-gray-50 transition-colors rounded-xl mb-1"
                   >
-                    <Terminal size={14} className={location.pathname === '/code-editor' ? "text-[#D84040]" : "text-white/20 group-hover:text-[#D84040] transition-colors"} />
-                    Code_Matrix
-                    <div className={`absolute -bottom-1 left-0 w-full h-[1px] bg-[#D84040] transition-transform duration-500 origin-right group-hover:origin-left group-hover:scale-x-100 ${location.pathname === '/code-editor' ? 'scale-x-100' : 'scale-x-0'}`}></div>
+                    <UserCircle size={14} />
+                    Account
                   </Link>
-
-                  <div className="w-[1px] h-3 bg-white/5"></div>
-
-                  <Link
-                    to='/dashboard'
-                    className={`group relative py-1 text-[11px] font-black uppercase tracking-[0.3em] transition-all flex items-center gap-2`}
-                    style={{ color: location.pathname === '/dashboard' ? '#D84040' : '#EEEEEE' }}
-                  >
-                    <Radio size={14} className={location.pathname === '/dashboard' ? "text-[#D84040]" : "text-white/20 group-hover:text-[#D84040] transition-colors"} />
-                    Nodal_User
-                    <div className={`absolute -bottom-1 left-0 w-full h-[1px] bg-[#D84040] transition-transform duration-500 origin-right group-hover:origin-left group-hover:scale-x-100 ${location.pathname === '/dashboard' ? 'scale-x-100' : 'scale-x-0'}`}></div>
-                  </Link>
+                  <button onClick={handleLogout} className="flex items-center gap-3 w-full px-4 py-3 text-[10px] font-bold text-red-500 uppercase tracking-wider border-t border-gray-50">
+                    <LogOut size={14} /> Logout
+                  </button>
                 </div>
               )}
             </div>
+          ) : (
+            <button
+              onClick={() => navigate('/login')}
+              className="px-6 py-2 bg-[#FFD700] text-white text-[10px] font-black uppercase tracking-widest rounded-lg shadow-[4px_4px_0_0_#4B87F8]"
+            >
+              Login
+            </button>
           )}
         </div>
-
-        {/* 🔐 High-Fidelity Registry Terminal */}
-        {!isLoaded || !loaded ? (
-          <div className="animate-pulse w-10 h-10 bg-white/5 border border-white/10 rounded-sm"></div>
-        ) : user ? (
-          <div className="flex items-center gap-6 group/terminal">
-            <div className="hidden xl:flex flex-col items-end">
-              <div className="flex items-center gap-3">
-                <span className="text-[10px] font-black text-white uppercase tracking-[0.2em] leading-none">{user.firstName}</span>
-                <div className="w-1.5 h-1.5 rounded-full bg-green-500 shadow-[0_0_10px_rgba(34,197,94,0.4)] animate-pulse"></div>
-              </div>
-              <span className="text-[8px] font-bold text-white/20 uppercase tracking-[0.3em] mt-1.5">SECURE_ID: 02X9</span>
-            </div>
-
-            <div className="relative group/user">
-              <div className="absolute inset-[-4px] bg-[#D84040]/15 blur-lg rounded-full opacity-0 group-hover/user:opacity-100 transition-all duration-700"></div>
-              <div className="relative p-0.5 border-2 bg-white shadow-[4px_4px_0_0_#D84040] rounded-sm hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all duration-300" style={{ borderColor: '#EEEEEE' }}>
-                <UserButton afterSignOutUrl="/" />
-              </div>
-            </div>
-          </div>
-        ) : (
-          <button
-            onClick={() => openSignIn()}
-            className="group relative px-8 py-2.5 bg-[#8E1616] border-[2.5px] border-[#EEEEEE] text-white text-[11px] font-black uppercase tracking-[0.4em] italic transition-all hover:-translate-y-0.5 hover:-translate-x-0.5 hover:shadow-[4px_4px_0_0_#EEEEEE] active:translate-y-0 active:translate-x-0 active:shadow-none overflow-hidden"
-          >
-            <span className="relative z-10 flex items-center gap-3">
-              <ShieldCheck size={14} className="group-hover:rotate-12 transition-transform" />
-              Join_Terminal
-            </span>
-            <div className="absolute inset-0 bg-white/10 -translate-x-full group-hover:translate-x-0 transition-transform duration-500"></div>
-          </button>
-        )}
       </div>
-
-      {/* Mobile Navigation Interface */}
-      <div className='md:hidden flex items-center gap-5'>
-        {user && (
-          <div className="flex items-center gap-4 bg-[#F5F5F7]/5 p-1 rounded-lg border border-white/5">
-            {isEducator ? (
-              <button
-                onClick={becomeEducator}
-                className="text-[9px] font-black uppercase px-3 py-1.5 bg-[#EEEEEE] text-[#1D1616] rounded-sm shadow-[2px_2px_0_0_#D84040]"
-              >
-                Board
-              </button>
-            ) : (
-              <div className="flex items-center gap-2 px-2">
-                <Link to="/code-editor" className={`text-[10px] font-black uppercase tracking-widest ${location.pathname === '/code-editor' ? 'text-[#D84040]' : 'text-[#EEEEEE]'}`}>Code</Link>
-                <div className="w-[1px] h-2 bg-white/20"></div>
-                <Link to="/dashboard" className={`text-[10px] font-black uppercase tracking-widest ${location.pathname === '/dashboard' ? 'text-[#D84040]' : 'text-[#EEEEEE]'}`}>User</Link>
-              </div>
-            )}
-          </div>
-        )}
-
-        {user ? (
-          <div className="p-0.5 border-[2px] bg-white shadow-[2px_2px_0_0_#D84040] rounded-sm" style={{ borderColor: '#EEEEEE' }}>
-            <UserButton afterSignOutUrl="/" />
-          </div>
-        ) : (
-          <button
-            onClick={() => openSignIn()}
-            className="w-11 h-11 flex items-center justify-center border-[2px] bg-[#1D1616] shadow-[2px_2px_0_0_#D84040] group transition-all"
-            style={{ borderColor: '#EEEEEE' }}
-          >
-            <Activity size={20} className="text-[#D84040] group-hover:animate-pulse" />
-          </button>
-        )}
-      </div>
-
-      <style>{`
-        @keyframes scan { from { transform: translateY(-100%); } to { transform: translateY(400%); } }
-        .animate-scan { animation: scan 6s linear infinite; }
-      `}</style>
-    </div>
+    </nav>
   );
 };
 
 export default Navbar;
-

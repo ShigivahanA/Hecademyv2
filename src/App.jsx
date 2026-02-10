@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState, useContext } from 'react'
 import { Routes, Route, useMatch } from 'react-router-dom'
 import Navbar from './components/student/Navbar'
 import Home from './pages/student/Home'
@@ -12,6 +12,7 @@ import Educator from './pages/educator/Educator'
 import 'quill/dist/quill.snow.css'
 import { ToastProvider } from './context/ToastContext'
 import Player from './pages/student/Player'
+import LessonPlayer from './pages/student/LessonPlayer'
 import MyEnrollments from './pages/student/MyEnrollments'
 import Loading from './components/student/Loading'
 import VerifyCertificate from './pages/student/VerifyCertificate'
@@ -27,13 +28,27 @@ import Feedback from "./pages/student/Feedback";
 import ManageFeedback from './pages/educator/ManageFeedback';
 import ManageCourse from './pages/educator/ManageCourse'
 import SentimentChart from './pages/educator/SentimentChart'
+import PublishBlog from './pages/educator/PublishBlog'
+import ManageBlogs from './pages/educator/ManageBlogs'
+import BlogDetail from './pages/student/BlogDetail'
 import EducatorCourses from './pages/student/EducatorCourses'
 import TracksPage from './pages/student/TracksPage'
 import TrackDetail from './pages/student/TrackDetail'
-import NotFound from './pages/student/NotFound'
 import AITutorWidget from './components/student/AITutorWidget'
+import Blogs from './pages/student/Blogs'
+import NotFound from './pages/student/NotFound'
+
+import { AppContext } from './context/AppContext'
+
+import Login from './pages/student/Login'
+import Signup from './pages/student/Signup'
+import VerifyOtp from './pages/student/VerifyOtp'
+import ForgotPassword from './pages/student/ForgotPassword'
+import ResetPassword from './pages/student/ResetPassword'
+import Profile from './pages/student/Profile'
 
 const App = () => {
+  const { userData } = useContext(AppContext)
   const isEducatorRoute = useMatch('/educator/*')
   const [showLoader, setShowLoader] = useState(true)
   const [fadeOut, setFadeOut] = useState(false)
@@ -48,10 +63,10 @@ const App = () => {
 
   return (
     <ToastProvider>
-      <div className="text-default min-h-screen bg-[#1D1616] relative">
+      <div className="text-default min-h-screen bg-[#B0E0E6] relative">
         {showLoader && (
           <div
-            className={`fixed inset-0 z-50 bg-[#1D1616] flex items-center justify-center transition-opacity duration-600 ${fadeOut ? 'opacity-0' : 'opacity-100'}`}
+            className={`fixed inset-0 z-50 bg-[#B0E0E6] flex items-center justify-center transition-opacity duration-600 ${fadeOut ? 'opacity-0' : 'opacity-100'}`}
           >
             <Loading />
           </div>
@@ -67,7 +82,16 @@ const App = () => {
             <Route path="/my-enrollments" element={<MyEnrollments />} />
             <Route path="/dashboard" element={<StudentDashboard />} />
             <Route path="/player/:courseId" element={<Player />} />
+            <Route path="/lesson/:courseId/:lectureId" element={<LessonPlayer />} />
             <Route path="/loading/:path" element={<Loading />} />
+
+            <Route path="/login" element={<Login />} />
+            <Route path="/signup" element={<Signup />} />
+            <Route path="/verify-otp" element={<VerifyOtp />} />
+            <Route path="/forgot-password" element={<ForgotPassword />} />
+            <Route path="/reset-password" element={<ResetPassword />} />
+            <Route path="/profile" element={<Profile />} />
+
             <Route path="/educator" element={<Educator />}>
               <Route path="/educator" element={<Dashboard />} />
               <Route path="add-course" element={<AddCourse />} />
@@ -78,6 +102,8 @@ const App = () => {
               <Route path="manage-feedback" element={<ManageFeedback />} />
               <Route path="manage-courses" element={<ManageCourse />} />
               <Route path="feedback-analysis" element={<SentimentChart />} />
+              <Route path="publish-blog" element={<PublishBlog />} />
+              <Route path="manage-blogs" element={<ManageBlogs />} />
             </Route>
             <Route path="/verify/:id" element={<VerifyCertificate />} />
             <Route path="/code-editor" element={<CodeEditor />} />
@@ -89,6 +115,8 @@ const App = () => {
             <Route path="/educator/:id" element={<EducatorCourses />} />
             <Route path="/tracks" element={<TracksPage />} />
             <Route path="/tracks/:id" element={<TrackDetail />} />
+            <Route path="/blogs" element={<Blogs />} />
+            <Route path="/blogs/:blogId" element={<BlogDetail />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
           <AITutorWidget />

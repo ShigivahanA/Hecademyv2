@@ -19,7 +19,7 @@ import {
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
-const COLORS = ["#22c55e", "#eab308", "#D84040"]; // premium industrial palette
+const COLORS = ["#4ADE80", "#FFD700", "#ef4444"]; // Green for Positive, Gold for Neutral, Red for Negative
 
 const SentimentChart = () => {
   const { backendUrl, getToken } = useContext(AppContext);
@@ -38,9 +38,9 @@ const SentimentChart = () => {
       );
 
       if (res.data.success) setData(res.data.sentimentStats);
-      else toast.error("Intelligence synchronization failed");
+      else toast.error("Sync failed");
     } catch (err) {
-      toast.error("Error accessing sentiment logs");
+      toast.error("Failed to load review details");
     } finally {
       setLoading(false);
     }
@@ -52,48 +52,48 @@ const SentimentChart = () => {
 
   if (loading)
     return (
-      <div className='min-h-screen flex items-center justify-center bg-[#F5F5F7]'>
+      <div className='min-h-screen flex items-center justify-center bg-[#B0E0E6]/10'>
         <div className='flex flex-col items-center gap-4'>
-          <div className="w-12 h-12 border-4 border-[#D84040]/10 border-t-[#D84040] rounded-full animate-spin"></div>
-          <span className="text-[10px] font-black uppercase tracking-[0.4em] text-black/20 italic">Synchronizing_Intelligence...</span>
+          <div className="w-12 h-12 border-4 border-[#4B87F8]/10 border-t-[#4B87F8] rounded-full animate-spin"></div>
+          <span className="text-[10px] font-black uppercase tracking-[0.4em] text-[#4B87F8]/40 italic">Reviewing feedback...</span>
         </div>
       </div>
     );
 
   return (
-    <div className='min-h-screen p-4 md:p-12 lg:p-16 max-w-7xl mx-auto space-y-8 md:space-y-12'>
+    <div className='min-h-screen p-4 md:p-12 lg:p-16 max-w-7xl mx-auto space-y-8 md:space-y-12 bg-white'>
 
       {/* 🚀 Header */}
       <header className="space-y-4">
         <div className="flex items-center gap-3">
-          <div className="px-3 py-1 bg-[#D84040]/10 border border-[#D84040]/20 rounded-md">
-            <span className="text-[9px] font-black uppercase tracking-[0.4em] text-[#D84040]">Intelligence_Display</span>
+          <div className="px-3 py-1 bg-[#4B87F8]/10 border border-[#4B87F8]/20 rounded-md">
+            <span className="text-[9px] font-black uppercase tracking-[0.4em] text-[#4B87F8]">Review Summary</span>
           </div>
-          <div className="h-px flex-1 bg-black/5"></div>
+          <div className="h-px flex-1 bg-[#4B87F8]/5"></div>
         </div>
 
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="flex items-center gap-4 md:gap-6">
-            <h1 className="text-2xl md:text-5xl font-black italic uppercase tracking-tighter text-[#1D1616] industrial-title">
-              Analytical_Terminal
+            <h1 className="text-2xl md:text-5xl font-black italic uppercase tracking-tighter text-[#4B87F8] industrial-title">
+              STUDENT <span className="text-[#FFD700]">REVIEWS</span>
             </h1>
           </div>
 
           <div className="flex flex-wrap items-center gap-4">
-            <div className="flex items-center gap-2 px-3 py-1.5 bg-green-500/10 border border-green-500/20 rounded-full">
-              <div className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></div>
-              <span className="text-[9px] font-black uppercase tracking-widest text-green-600">Real-time Stream</span>
+            <div className="flex items-center gap-2 px-3 py-1.5 bg-green-500/10 border border-green-500/20 rounded-full text-[#4ADE80]">
+              <div className="w-1.5 h-1.5 rounded-full bg-[#4ADE80] animate-pulse"></div>
+              <span className="text-[9px] font-black uppercase tracking-widest">Live Updates</span>
             </div>
-            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-black/30 whitespace-nowrap">Archives_Computed: {data.length.toString().padStart(2, '0')}</span>
+            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[#4B87F8]/30 whitespace-nowrap">Total Reviewed: {data.length.toString().padStart(2, '0')}</span>
           </div>
         </div>
       </header>
 
-      {/* 📟 Intelligence Stream: Sentiment Graphs */}
+      {/* Review Charts */}
       {data.length === 0 ? (
-        <div className="p-24 text-center space-y-4 border border-black/5 rounded-[2.5rem] bg-white/40">
-          <BarChart3 size={40} className="mx-auto text-black/10 animate-pulse" />
-          <p className="text-[11px] font-black uppercase tracking-[0.5em] text-black/20 italic">No_Data_Packets_Found</p>
+        <div className="p-24 text-center space-y-4 border-4 border-[#B0E0E6]/20 rounded-[3rem] bg-white">
+          <BarChart3 size={40} className="mx-auto text-[#4B87F8]/10 animate-pulse" />
+          <p className="text-[11px] font-black uppercase tracking-[0.5em] text-[#4B87F8]/20 italic">No reviews found yet</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
@@ -112,20 +112,20 @@ const SentimentChart = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.05 }}
-                className="group relative flex flex-col bg-white border border-black/5 p-6 md:p-8 rounded-[2rem] md:rounded-[2.5rem] shadow-sm hover:shadow-xl hover:shadow-[#D84040]/5 transition-all duration-500 overflow-hidden"
+                className="group relative flex flex-col bg-white border-4 border-[#B0E0E6]/20 p-6 md:p-8 rounded-[2.5rem] md:rounded-[3rem] shadow-sm hover:shadow-xl hover:shadow-[#4B87F8]/5 transition-all duration-500 overflow-hidden"
               >
-                {/* Unit Header */}
+                {/* Header */}
                 <div className="relative z-10 flex flex-col gap-1 mb-8">
                   <div className="flex items-center gap-2">
-                    <Archive size={12} className="text-[#D84040]" />
-                    <span className="text-[9px] font-black uppercase tracking-[0.4em] text-black/20 italic">Intelligence_Unit</span>
+                    <Archive size={12} className="text-[#FFD700]" />
+                    <span className="text-[9px] font-black uppercase tracking-[0.4em] text-[#4B87F8]/20 italic">Course Name</span>
                   </div>
-                  <h3 className="text-lg font-black italic uppercase tracking-tighter text-[#1D1616] group-hover:text-[#D84040] transition-colors duration-500 line-clamp-2">
+                  <h3 className="text-lg font-black italic uppercase tracking-tighter text-[#4B87F8] group-hover:text-[#FFD700] transition-colors duration-500 line-clamp-2">
                     {course.courseTitle}
                   </h3>
                 </div>
 
-                {/* Tactical Chart Container */}
+                {/* Chart Box */}
                 <div className="relative z-10 flex flex-col items-center">
                   <div className="w-full h-64 md:h-72 relative">
                     <ResponsiveContainer width="100%" height="100%">
@@ -151,11 +151,11 @@ const SentimentChart = () => {
                         </Pie>
                         <Tooltip
                           contentStyle={{
-                            backgroundColor: '#1D1616',
+                            backgroundColor: '#4B87F8',
                             border: 'none',
                             borderRadius: '16px',
                             padding: '12px 16px',
-                            boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1)'
+                            boxShadow: '0 10px 15px -3px rgba(75, 135, 248, 0.2)'
                           }}
                           itemStyle={{ color: '#fff', fontSize: '10px', fontWeight: '900', textTransform: 'uppercase', letterSpacing: '0.1em' }}
                           labelStyle={{ display: 'none' }}
@@ -165,15 +165,15 @@ const SentimentChart = () => {
 
                     {/* Center Content */}
                     <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                      <span className="text-[10px] font-black uppercase tracking-[0.2em] text-black/20">Satisfaction</span>
-                      <span className={`text-2xl font-black italic uppercase tracking-tighter ${course.satisfaction === "Positive" ? "text-green-500" : course.satisfaction === "Negative" ? "text-[#D84040]" : "text-yellow-500"
+                      <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[#4B87F8]/20">Feeling</span>
+                      <span className={`text-2xl font-black italic uppercase tracking-tighter ${course.satisfaction === "Positive" ? "text-[#4ADE80]" : course.satisfaction === "Negative" ? "text-red-500" : "text-[#FFD700]"
                         }`}>
                         {course.satisfaction || "N/A"}
                       </span>
                     </div>
                   </div>
 
-                  {/* Tactical Legend */}
+                  {/* Key */}
                   <div className="w-full grid grid-cols-3 gap-3 mt-8">
                     {chartData.map((entry, idx) => (
                       <div key={idx} className="flex flex-col items-center gap-1">
@@ -186,40 +186,39 @@ const SentimentChart = () => {
                             style={{ backgroundColor: COLORS[idx], width: `${(entry.value / total) * 100}%` }}
                           ></div>
                         </div>
-                        <span className="text-[8px] font-black uppercase tracking-widest text-black/30">{entry.name}</span>
-                        <span className="text-[11px] font-black text-[#1D1616]">{((entry.value / total) * 100).toFixed(0)}%</span>
+                        <span className="text-[8px] font-black uppercase tracking-widest text-[#4B87F8]/30">{entry.name}</span>
+                        <span className="text-[11px] font-black text-[#4B87F8]">{((entry.value / total) * 100).toFixed(0)}%</span>
                       </div>
                     ))}
                   </div>
                 </div>
 
-                {/* Footer Trace */}
-                <div className="relative z-10 pt-8 mt-8 border-t border-black/5 flex items-center justify-between">
+                {/* Status */}
+                <div className="relative z-10 pt-8 mt-8 border-t border-[#4B87F8]/5 flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <TrendingUp size={12} className="text-green-500" />
-                    <span className="text-[8px] font-black uppercase tracking-widest text-black/20">Operational_Sync: Synchronized</span>
+                    <TrendingUp size={12} className="text-[#4ADE80]" />
+                    <span className="text-[8px] font-black uppercase tracking-widest text-[#4B87F8]/20">Status: Reviewed</span>
                   </div>
-                  <div className="w-2 h-2 rounded-full bg-[#1D1616]/5"></div>
+                  <div className="w-2 h-2 rounded-full bg-[#4B87F8]/10 animate-pulse"></div>
                 </div>
 
                 {/* Background Accent */}
-                <div className="absolute top-0 right-0 w-32 h-32 bg-[radial-gradient(circle_at_top_right,#D8404005,transparent)] rounded-full"></div>
+                <div className="absolute top-0 right-0 w-32 h-32 bg-[radial-gradient(circle_at_top_right,#B0E0E655,transparent)] rounded-full"></div>
               </motion.div>
             );
           })}
         </div>
       )}
 
-      {/* 🚀 Tactical Overlay Styles */}
+      {/* Style Overlays */}
       <style>{`
         .custom-scrollbar::-webkit-scrollbar { width: 6px; }
         .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
-        .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.05); border-radius: 99px; }
-        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(216,64,64,0.1); }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(75, 135, 248, 0.1); border-radius: 99px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(255, 215, 0, 0.2); }
       `}</style>
     </div>
   );
 };
 
 export default SentimentChart;
-

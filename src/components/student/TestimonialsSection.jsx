@@ -1,92 +1,111 @@
 import React from 'react';
 import { assets, dummyTestimonial } from '../../assets/assets';
+import { Quote, Sparkles, CheckCircle2 } from 'lucide-react';
 
 const TestimonialsSection = () => {
   return (
-    <div className="py-20 md:py-32 w-full px-4 md:px-16 lg:px-24 flex flex-col items-stretch" style={{ backgroundColor: '#1D1616' }}>
+    <div className="py-20 md:py-32 w-full px-6 md:px-16 lg:px-24 flex flex-col items-center bg-[#B0E0E6] relative overflow-hidden">
 
-      {/* Header Module */}
-      <div className="max-w-4xl mb-16 md:mb-24 flex flex-col items-start">
-        <div className="inline-block px-3 py-1 border border-white/20 mb-6">
-          <span className="text-[10px] md:text-xs font-black uppercase tracking-[0.4em]" style={{ color: '#D84040' }}>
-            SYNAPTIC_FEEDBACK // INTEL_LOGS
+      {/* 🌀 Background Atmosphere */}
+      <div className="absolute top-0 left-0 w-full h-full opacity-[0.03] pointer-events-none">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[200%] h-[200%] rotate-12 border-[100px] border-[#4B87F8]"></div>
+      </div>
+
+      {/* 🏛️ Header Module */}
+      <div className="relative z-10 max-w-4xl mb-16 md:mb-24 flex flex-col items-center text-center">
+        <div className="flex items-center gap-3 px-6 py-1.5 bg-white border-[3px] border-[#4B87F8] mb-8 shadow-[4px_4px_0_0_#FFD700] rounded-xl group hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all cursor-default">
+          <Sparkles size={14} className="text-[#FFD700]" />
+          <span className="text-[10px] md:text-xs font-black uppercase tracking-[0.4em] text-[#4B87F8]">
+            Success Matrix
           </span>
         </div>
-        <h2 className="text-3xl md:text-6xl font-black uppercase italic leading-none mb-6" style={{ color: '#EEEEEE' }}>
-          User <br />
-          <span className="relative">
-            Manifestos
-            <div className="absolute -inset-x-2 bottom-2 md:bottom-4 h-2 md:h-4 bg-[#8E1616] -z-10 -rotate-1 shadow-[4px_4px_0_0_#1D1616]"></div>
+
+        <h2 className="text-4xl md:text-7xl font-black uppercase italic leading-[0.8] mb-8 text-[#4B87F8] tracking-tighter">
+          Global <br />
+          <span className="relative inline-block mt-2">
+            Domination
+            <div className="absolute -bottom-2 left-0 w-full h-3 bg-[#FFD700] -z-10 skew-x-[-20deg]"></div>
           </span>
         </h2>
-        <p className="text-sm md:text-lg font-bold uppercase tracking-tight max-w-2xl opacity-60 leading-tight text-left" style={{ color: '#EEEEEE' }}>
-          Real-time reports from the cognitive frontlines. <br /> Verified transformations across the network.
+
+        <p className="text-sm md:text-xl font-bold uppercase tracking-tight max-w-2xl text-[#4B87F8]/70 leading-relaxed italic px-4">
+          Real stories from graduates dominating the tech industry.
         </p>
       </div>
 
-      {/* Testimonials Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {/* 🧱 Testimonials Matrix */}
+      <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10 max-w-[1400px] w-full items-start">
         {dummyTestimonial.map((testimonial, index) => (
           <div
             key={index}
-            className="group relative flex flex-col text-left transition-all duration-300 border-[2.5px] hover:-translate-y-1 active:translate-y-0"
-            style={{
-              backgroundColor: 'rgba(238, 238, 238, 0.02)',
-              borderColor: '#EEEEEE',
-              boxShadow: '4px 4px 0 0 #D84040'
-            }}
+            className="group relative flex flex-col bg-white border-[3px] border-[#4B87F8] p-6 md:p-8 shadow-[12px_12px_0_0_#4B87F8] hover:shadow-[16px_16px_0_0_#FFD700] hover:-translate-x-1 hover:-translate-y-1 transition-all duration-500 rounded-[2rem] md:rounded-[2.5rem] min-h-[320px]"
           >
-            {/* Header Metadata */}
-            <div className="flex items-center gap-4 px-6 py-5 border-b-[2.5px]" style={{ borderColor: '#EEEEEE', backgroundColor: 'rgba(238, 238, 238, 0.05)' }}>
-              <div className="relative">
-                <img className="h-14 w-14 border-2 grayscale group-hover:grayscale-0 transition-all duration-500" src={testimonial.image} alt={testimonial.name} style={{ borderColor: '#D84040' }} />
-                <div className="absolute -top-1 -right-1 w-3 h-3 bg-[#D84040] shadow-[1px_1px_0_0_#1D1616]"></div>
+            {/* 🚩 Quote Mark */}
+            <div className="absolute -top-3 -right-3 w-12 h-12 bg-[#FFD700] border-[3px] border-[#4B87F8] rounded-xl flex items-center justify-center transform rotate-12 group-hover:rotate-0 transition-transform duration-500 shadow-md">
+              <Quote size={20} className="text-[#4B87F8] fill-current" />
+            </div>
+
+            {/* 👤 User Card */}
+            <div className="flex items-center gap-4 mb-6">
+              <div className="relative flex-shrink-0">
+                <div className="absolute inset-0 bg-[#FFD700] rounded-[1rem] translate-x-1 translate-y-1 -z-10"></div>
+                <img
+                  className="h-14 w-14 md:h-16 md:w-16 rounded-[1rem] border-[3px] border-[#4B87F8] object-cover transition-transform group-hover:scale-105 duration-500"
+                  src={testimonial.image}
+                  alt={testimonial.name}
+                />
               </div>
               <div>
-                <h1 className="text-sm md:text-base font-black uppercase italic leading-tight" style={{ color: '#EEEEEE' }}>{testimonial.name}</h1>
-                <p className="text-[10px] font-black uppercase tracking-widest opacity-40" style={{ color: '#EEEEEE' }}>{testimonial.role}</p>
+                <h3 className="text-lg md:text-xl font-black uppercase italic leading-none text-[#4B87F8] tracking-tighter mb-1.5 flex items-center gap-2">
+                  {testimonial.name}
+                  <CheckCircle2 size={14} className="text-[#4ADE80]" />
+                </h3>
+                <p className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-[#4B87F8]/50 italic">
+                   // {testimonial.role}
+                </p>
               </div>
             </div>
 
-            {/* Content Module */}
-            <div className="p-6 md:p-8 flex flex-col flex-grow">
-              <div className="flex gap-1 mb-6">
+            {/* 📝 Narrative Body */}
+            <div className="flex-grow">
+              <div className="flex gap-1 mb-4">
                 {[...Array(5)].map((_, i) => (
-                  <img
-                    className="h-3.5"
+                  <Sparkles
                     key={i}
-                    src={i < Math.floor(testimonial.rating) ? assets.star : assets.star_blank}
-                    alt="star"
-                    style={{
-                      filter: i < Math.floor(testimonial.rating)
-                        ? 'drop-shadow(1px 1px 0px #1D1616) sepia(0.5) saturate(4) hue-rotate(-30deg)'
-                        : 'grayscale(1) opacity(0.2)'
-                    }}
+                    size={12}
+                    className={`${i < Math.floor(testimonial.rating) ? "text-[#FFD700] fill-[#FFD700]" : "text-[#4B87F8]/20"}`}
                   />
                 ))}
               </div>
-              <p className="font-bold text-sm md:text-base leading-relaxed italic opacity-60" style={{ color: '#EEEEEE' }}>
-                "{testimonial.feedback}"
-              </p>
+
+              <div className="relative">
+                <p className="font-extrabold text-sm md:text-base leading-[1.5] italic text-[#4B87F8] tracking-tight">
+                  "{testimonial.feedback}"
+                </p>
+              </div>
             </div>
 
-            {/* Technical Detail */}
-            <div className="absolute bottom-2 right-4 text-[8px] font-black uppercase tracking-[0.2em] opacity-20" style={{ color: '#EEEEEE' }}>
-              LOG_ENTRY_{index + 1024}
+            {/* 🛡️ Verification Footer */}
+            <div className="mt-8 pt-6 border-t-[3px] border-[#4B87F8]/10 flex justify-between items-center group-hover:border-[#FFD700]/30 transition-colors">
+              <span className="text-[9px] font-black uppercase tracking-[0.2em] text-[#4B87F8]/40">VERIFIED_ORIGIN</span>
+              <div className="flex gap-1">
+                <div className="w-1.5 h-1.5 rounded-full bg-[#FFD700]"></div>
+                <div className="w-4 h-1.5 bg-[#4B87F8]/20 rounded-full"></div>
+              </div>
             </div>
           </div>
         ))}
       </div>
 
-      {/* Decorative Technical Line */}
-      <div className="mt-20 flex items-center justify-center gap-8 opacity-10">
-        <div className="h-px w-24 md:w-64 bg-white"></div>
-        <div className="flex gap-2">
-          {[...Array(3)].map((_, i) => (
-            <div key={i} className="w-1.5 h-1.5 rotate-45 border border-white"></div>
-          ))}
+      {/* 🏷️ Industrial Signature */}
+      <div className="mt-20 md:mt-24 w-full flex items-center gap-8 opacity-20">
+        <div className="h-[2px] flex-grow bg-[#4B87F8]"></div>
+        <div className="flex items-center gap-3">
+          <div className="w-2.5 h-2.5 bg-[#FFD700] rotate-45"></div>
+          <span className="text-[10px] md:text-[12px] font-black uppercase tracking-[1em] text-[#4B87F8] whitespace-nowrap">FEEDBACK_LOOP</span>
+          <div className="w-2.5 h-2.5 bg-[#FFD700] rotate-45"></div>
         </div>
-        <div className="h-px w-24 md:w-64 bg-white"></div>
+        <div className="h-[2px] flex-grow bg-[#4B87F8]"></div>
       </div>
     </div>
   );

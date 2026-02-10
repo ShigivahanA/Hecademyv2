@@ -45,7 +45,7 @@ const Home = () => {
         <PreferenceModal onClose={() => setShowModal(false)} />
       )}
 
-      <div className="flex flex-col items-center" style={{ backgroundColor: '#1D1616' }}>
+      <div className="flex flex-col items-center bg-white">
         <Hero />
         <Companies />
         <CoursesSection />

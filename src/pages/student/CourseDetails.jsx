@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useState } from 'react';
+import React, { useContext, useEffect, useState, useRef } from 'react';
 import Footer from '../../components/student/Footer';
 import { assets } from '../../assets/assets';
 import { Link, useParams, useNavigate } from 'react-router-dom';
@@ -7,15 +7,32 @@ import { AppContext } from '../../context/AppContext';
 import { toast } from "../../context/ToastContext";
 import humanizeDuration from 'humanize-duration'
 import YouTube from 'react-youtube';
-import { useAuth, useUser } from '@clerk/clerk-react';
 import Loading from '../../components/student/Loading';
-import { ChevronDown, Play, Clock, BookOpen, Star, ShieldCheck, Share2, Award, Zap, Database } from 'lucide-react';
+import {
+  ChevronDown,
+  Play,
+  Clock,
+  Star,
+  ShieldCheck,
+  Share2,
+  Award,
+  Zap,
+  Database,
+  Users,
+  CheckCircle,
+  Layout,
+  ArrowRight,
+  Monitor,
+  Layers,
+  Sparkles,
+  ChevronRight,
+  BookOpen
+} from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
 
 const CourseDetails = () => {
-
   const { id } = useParams()
   const navigate = useNavigate();
-  const { user } = useUser();
 
   const [courseData, setCourseData] = useState(null)
   const [playerData, setPlayerData] = useState(null)
@@ -23,8 +40,20 @@ const CourseDetails = () => {
   const [reviewUsers, setReviewUsers] = useState({});
   const [openSections, setOpenSections] = useState({ 0: true });
 
-  const { backendUrl, currency, userData, calculateChapterTime, calculateCourseDuration, calculateRating, calculateNoOfLectures, isEducator, loadingUser } = useContext(AppContext)
-  const { getToken } = useAuth()
+  const {
+    backendUrl,
+    currency,
+    userData,
+    calculateChapterTime,
+    calculateCourseDuration,
+    calculateRating,
+    calculateNoOfLectures,
+    isEducator,
+    loadingUser,
+    token
+  } = useContext(AppContext)
+
+  const getToken = () => token;
 
   const fetchCourseData = async () => {
     try {
@@ -73,20 +102,21 @@ const CourseDetails = () => {
 
   const enrollCourse = async () => {
     try {
-      if (!userData) {
-        return toast.warn('Login to Enroll')
+      if (!token) {
+        navigate('/login');
+        return;
       }
       if (isAlreadyEnrolled) {
-        return toast.warn('Already Enrolled')
+        return navigate(`/player/${courseData._id}`);
       }
       if (isEducator) {
-        return toast.warn('Educator account detected.')
+        return toast.warn('Educators cannot enroll in student courses.')
       }
 
-      const token = await getToken();
+      const activeToken = await getToken();
       const { data } = await axios.post(backendUrl + '/api/user/purchase',
         { courseId: courseData._id },
-        { headers: { Authorization: `Bearer ${token}` } }
+        { headers: { Authorization: `Bearer ${activeToken}` } }
       )
 
       if (data.success) {
@@ -116,308 +146,288 @@ const CourseDetails = () => {
   const rating = calculateRating(courseData);
 
   return (
-    <div className="bg-[#F5F5F7] min-h-screen">
-      <div className="relative md:px-36 px-6 py-12 lg:py-20">
+    <div className="bg-[#B0E0E6]/10 min-h-screen selection:bg-[#4B87F8]/10 selection:text-[#4B87F8] overflow-x-hidden">
 
-        {/* Environment Header */}
-        <div className="flex flex-col gap-2 mb-16 border-b-4 border-[#1D1616] pb-10">
-          <div className="flex items-center gap-3">
-            <span className="w-2 h-2 bg-[#D84040]"></span>
-            <span className="text-[10px] font-black uppercase tracking-[0.5em] text-[#1D1616]/40">ARCHIVE_FILE // COURSE_UPLINK</span>
-          </div>
-          <h1 className="text-3xl md:text-6xl font-black uppercase italic tracking-tighter text-[#1D1616] leading-tight">
-            {courseData.courseTitle.split(' ').map((word, i) => (
-              <span key={i} className={i % 2 === 1 ? 'text-[#D84040]' : ''}>{word} </span>
-            ))}
-          </h1>
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mt-6">
-            <div className="flex items-center gap-2 px-3 py-1 bg-[#1D1616] text-white text-[9px] font-black uppercase tracking-widest italic">
-              RATING: {rating} / 5.0
-            </div>
-            <div className="flex items-center gap-2 px-3 py-1 border-2 border-[#1D1616] text-[#1D1616] text-[9px] font-black uppercase tracking-widest italic">
-              ENROLLED: {courseData.enrolledStudents.length} UNITS
-            </div>
-            <div className="flex items-center gap-2 text-[10px] font-bold uppercase text-gray-400">
-              <span onClick={() => navigate("/")} className="hover:text-[#D84040] cursor-pointer">ROOT</span>
-              <span>/</span>
-              <span onClick={() => navigate("/course-list")} className="hover:text-[#D84040] cursor-pointer">CATALOG</span>
-              <span>/</span>
-              <span className="opacity-40 whitespace-nowrap overflow-hidden text-ellipsis max-w-[150px]">{courseData.courseTitle}</span>
-            </div>
-          </div>
-        </div>
+      {/* 🏔️ COMPACT HERO SECTION */}
+      <section className="relative pt-12 pb-12 lg:pt-20 lg:pb-20 overflow-hidden bg-white/50 backdrop-blur-sm">
+        <div className="absolute top-0 right-0 w-1/3 h-full bg-[#4B87F8]/5 -skew-x-12 translate-x-1/2 pointer-events-none"></div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16">
+        <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
 
-          {/* Main Content: The Archive Data */}
-          <div className="lg:col-span-7 space-y-20 order-2 lg:order-1">
-
-            {/* Abstract Module */}
-            <section>
-              <div className="flex items-center gap-4 mb-8">
-                <h2 className="text-2xl font-black uppercase italic text-[#1D1616]">ABSTRACT</h2>
-                <div className="h-px flex-grow bg-[#1D1616]/10"></div>
-              </div>
-              <p className="text-lg md:text-xl font-bold leading-relaxed text-gray-500 uppercase border-l-8 border-[#D84040] pl-8"
-                dangerouslySetInnerHTML={{ __html: courseData.courseDescription.split(".")[0] + "." }}>
-              </p>
-
-              <div className="mt-8 flex items-center gap-4">
-                <div className="w-12 h-12 border-2 border-[#1D1616] p-1">
-                  <img src={courseData.educator.imageUrl || assets.profile_icon} className="w-full h-full object-cover grayscale" alt="Educator" />
-                </div>
-                <div className="flex flex-col">
-                  <span className="text-[9px] font-black uppercase opacity-40 italic">LEAD_INSTRUCTOR</span>
-                  <Link to={`/educator/${courseData.educator._id}`} className="text-sm font-black uppercase text-[#1D1616] hover:text-[#D84040] transition-colors underline">
-                    {courseData.educator.name}
-                  </Link>
-                </div>
-              </div>
-            </section>
-
-            {/* Structure Module (The Timeline) */}
-            <section>
-              <div className="flex items-center gap-4 mb-10">
-                <h2 className="text-2xl font-black uppercase italic text-[#1D1616]">SYSTEM_STRUCTURE</h2>
-                <div className="h-px flex-grow bg-[#1D1616]/10"></div>
+            {/* Title Block */}
+            <div className="lg:col-span-7 space-y-6">
+              <div className="inline-flex items-center gap-3 bg-white px-3 py-1.5 border border-[#4B87F8]/10 rounded-lg shadow-sm">
+                <Sparkles size={14} className="text-[#FFD700]" />
+                <span className="text-[9px] font-black uppercase tracking-[0.3em] text-[#4B87F8]">Featured Path</span>
               </div>
 
-              <div className="space-y-4">
-                {courseData.courseContent.map((chapter, index) => (
-                  <div key={index} className="bg-white border-4 border-[#1D1616] group transition-all">
-                    <div
-                      className="flex items-center justify-between p-4 md:p-6 cursor-pointer select-none gap-4"
-                      onClick={() => toggleSection(index)}
-                    >
-                      <div className="flex items-center gap-4 md:gap-6 min-w-0">
-                        <div className="w-10 h-10 shrink-0 flex items-center justify-center border-2 border-[#1D1616] group-hover:bg-[#1D1616] group-hover:text-white transition-all font-black italic text-sm">
-                          0{index + 1}
-                        </div>
-                        <div className="flex flex-col min-w-0">
-                          <span className="text-[10px] font-black uppercase tracking-widest text-[#D84040]">CHAPTER_NODE</span>
-                          <h3 className="font-black md:text-lg text-[#1D1616] uppercase truncate">{chapter.chapterTitle}</h3>
-                        </div>
-                      </div>
-                      <div className="flex items-center gap-3 md:gap-6 shrink-0">
-                        <span className="hidden sm:block text-[10px] font-black uppercase opacity-20 whitespace-nowrap">{chapter.chapterContent.length} LECTURES // {calculateChapterTime(chapter)}</span>
-                        <ChevronDown className={`w-5 h-5 transition-transform duration-500 ${openSections[index] ? "rotate-180" : ""}`} />
-                      </div>
-                    </div>
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-black uppercase italic tracking-tighter leading-[0.9] text-[#1D1616]">
+                {courseData.courseTitle}
+              </h1>
 
-                    <div className={`overflow-hidden transition-all duration-500 ease-in-out ${openSections[index] ? "max-h-[1200px] border-t-4 border-[#1D1616]" : "max-h-0"}`} >
-                      <div className="p-1 md:p-2 space-y-1 bg-[#F5F5F7]">
-                        {chapter.chapterContent.map((lecture, i) => (
-                          <div key={i} className="bg-white p-3 md:p-4 flex flex-col sm:flex-row sm:items-center justify-between hover:bg-[#1D1616]/5 transition-colors gap-3">
-                            <div className="flex items-center gap-4 min-w-0">
-                              <Play className="w-4 h-4 text-[#D84040] shrink-0" />
-                              <span className="text-xs font-black uppercase text-[#1D1616] truncate">{lecture.lectureTitle}</span>
-                            </div>
-                            <div className="flex items-center justify-between sm:justify-end gap-4 shrink-0 border-t sm:border-t-0 border-[#1D1616]/5 pt-2 sm:pt-0">
-                              {lecture.isPreviewFree && (
-                                <button
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                    setPlayerData({ videoId: lecture.lectureUrl.split('/').pop() });
-                                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                                  }}
-                                  className="text-[9px] font-black uppercase px-2 py-1 bg-[#D84040] text-white hover:bg-[#1D1616] transition-colors"
-                                >
-                                  PREVIEW
-                                </button>
-                              )}
-                              <span className="text-[10px] font-bold text-gray-400 uppercase whitespace-nowrap">{humanizeDuration(lecture.lectureDuration * 60 * 1000, { units: ['h', 'm'] })}</span>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
+              <div className="flex flex-wrap items-center gap-6">
+                <div className="flex items-center gap-2">
+                  <div className="flex gap-0.5">
+                    {[...Array(5)].map((_, i) => (
+                      <Star key={i} size={14} className={i < rating ? "text-[#FFD700] fill-[#FFD700]" : "text-[#4B87F8]/10"} />
+                    ))}
                   </div>
-                ))}
-              </div>
-            </section>
-
-            {/* Comprehensive Documentation */}
-            <section>
-              <div className="flex items-center gap-4 mb-8">
-                <h2 className="text-2xl font-black uppercase italic text-[#1D1616]">FULL_DOCUMENTATION</h2>
-                <div className="h-px flex-grow bg-[#1D1616]/10"></div>
-              </div>
-              <div className="bg-white border-2 border-[#1D1616]/10 p-10 relative overflow-hidden">
-                <div className="absolute top-0 right-0 p-4 opacity-5 pointer-events-none">
-                  <BookOpen className="w-24 h-24" />
+                  <span className="text-lg font-black text-[#1D1616] italic">{rating}.0</span>
                 </div>
-                <div className="rich-text font-bold text-gray-400 text-sm md:text-base leading-loose text-justify uppercase space-y-6 relative z-10"
-                  dangerouslySetInnerHTML={{ __html: courseData.courseDescription }}>
+
+                <div className="flex items-center gap-3 text-[#4B87F8]">
+                  <Users size={16} />
+                  <span className="text-[10px] font-black uppercase tracking-widest">{courseData.enrolledStudents.length} Students</span>
+                </div>
+
+                <div className="flex items-center gap-3 text-[#4B87F8]">
+                  <Clock size={16} />
+                  <span className="text-[10px] font-black uppercase tracking-widest">{calculateCourseDuration(courseData)}</span>
                 </div>
               </div>
-            </section>
 
-            {/* Peer Evaluation (Reviews) */}
-            {courseData.courseRatings && courseData.courseRatings.length > 0 && (
-              <section>
-                <div className="flex items-center gap-4 mb-10">
-                  <h2 className="text-2xl font-black uppercase italic text-[#1D1616]">PEER_EVALUATION</h2>
-                  <div className="h-px flex-grow bg-[#1D1616]/10"></div>
-                </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {courseData.courseRatings
-                    .filter((r) => r.feedback && r.feedback.trim() !== "" && !r.hidden)
-                    .map((r, i) => {
-                      const reviewer = reviewUsers[r.userId];
-                      return (
-                        <div key={i} className="bg-white border-2 border-[#1D1616]/10 p-6 flex flex-col gap-4 relative group hover:border-[#D84040] transition-colors">
-                          <div className="flex items-center justify-between">
-                            <div className="flex items-center gap-3">
-                              <div className="w-8 h-8 rounded-full border border-[#1D1616]/20 p-0.5">
-                                <img src={reviewer?.imageUrl || assets.profile_icon} className="w-full h-full rounded-full grayscale" alt="" />
-                              </div>
-                              <span className="text-[10px] font-black uppercase text-[#1D1616]">{reviewer?.name || "ANONYMOUS_UNIT"}</span>
-                            </div>
-                            <span className="text-[8px] font-black opacity-30 italic">{r.date ? new Date(r.date).toLocaleDateString() : ""}</span>
-                          </div>
-                          <p className="text-[11px] font-bold text-gray-400 leading-relaxed uppercase italic">"{r.feedback}"</p>
-                          <div className="flex gap-1">
-                            {[...Array(5)].map((_, starIdx) => (
-                              <div key={starIdx} className={`w-3 h-1 ${starIdx < 4 ? 'bg-[#D84040]' : 'bg-[#1D1616]/10'}`}></div>
-                            ))}
-                          </div>
-                        </div>
-                      );
-                    })}
-                </div>
-              </section>
-            )}
+              <div className="p-8 bg-white border-2 border-[#4B87F8] rounded-3xl shadow-[8px_8px_0_0_#4B87F8] relative overflow-hidden group">
+                <p className="text-base md:text-lg font-bold text-[#1D1616]/60 leading-relaxed uppercase italic relative z-10" dangerouslySetInnerHTML={{ __html: courseData.courseDescription.split('.')[0] + '.' }} />
+              </div>
+            </div>
 
-          </div>
-
-          {/* Sidebar Area: The Vault Node */}
-          <div className="lg:col-span-5 order-1 lg:order-2">
-            <div className="sticky top-12 space-y-12">
-
-              {/* Primary Vault Card */}
-              <div className="bg-[#1D1616] p-1 border-4 border-[#1D1616] shadow-[16px_16px_0_0_#D84040] group">
-                <div className="relative overflow-hidden aspect-video bg-black">
+            {/* Video Preview Block */}
+            <div className="lg:col-span-5">
+              <div className="relative group">
+                <div className="relative aspect-video bg-[#1D1616] rounded-3xl border-4 border-white shadow-xl overflow-hidden active:scale-[0.98] transition-all">
                   {playerData ? (
                     <YouTube
                       videoId={playerData.videoId}
                       opts={{ playerVars: { autoplay: 1, mute: 1, rel: 0, modestbranding: 1 } }}
                       iframeClassName="w-full h-full"
-                      onReady={(event) => {
-                        const player = event.target;
-                        let intervalId = setInterval(() => {
-                          if (player.getCurrentTime && player.getCurrentTime() >= 180) {
-                            player.pauseVideo();
-                            toast.info("Vault Lock: Preview limit reached!");
-                            clearInterval(intervalId);
-                            setPlayerData(null);
-                          }
-                        }, 1000);
-                      }}
                     />
                   ) : (
-                    <div className="relative w-full h-full">
-                      <img src={courseData.courseThumbnail} className="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700" alt="" />
-                      <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/40">
-                        <div className="w-16 h-16 rounded-full border-4 border-white flex items-center justify-center">
-                          <Play className="w-6 h-6 text-white ml-1 fill-white" />
+                    <div className="w-full h-full relative cursor-pointer" onClick={() => setPlayerData({ videoId: courseData.courseContent[0]?.chapterContent[0]?.lectureUrl.split('/').pop() })}>
+                      <img src={courseData.courseThumbnail} className="w-full h-full object-cover opacity-70 group-hover:scale-105 transition-all duration-700" />
+                      <div className="absolute inset-0 flex items-center justify-center">
+                        <div className="w-16 h-16 bg-white rounded-2xl shadow-xl flex items-center justify-center text-[#4B87F8]">
+                          <Play size={24} className="fill-current ml-1" />
                         </div>
                       </div>
+                      <div className="absolute bottom-6 left-6 px-4 py-1.5 bg-[#FFD700] text-[#1D1616] text-[8px] font-black uppercase rounded-lg border border-white shadow-md font-sans">Free Preview</div>
                     </div>
                   )}
                 </div>
-
-                <div className="bg-white p-8 space-y-8">
-                  <div className="flex items-center gap-3 px-3 py-2 bg-[#D84040]/10 border-l-4 border-[#D84040]">
-                    <Clock className="w-4 h-4 text-[#D84040]" />
-                    <span className="text-[10px] font-black uppercase text-[#D84040] tracking-widest">TIME_WINDOW_REMAINING: 5 DAYS</span>
-                  </div>
-
-                  <div className="flex items-end gap-3">
-                    <span className="text-5xl font-black italic text-[#1D1616] leading-none tracking-tighter">
-                      {currency}{(courseData.coursePrice - courseData.discount * courseData.coursePrice / 100).toFixed(0)}
-                    </span>
-                    <div className="flex flex-col mb-1">
-                      <span className="text-sm font-black text-gray-300 line-through leading-none">{currency}{courseData.coursePrice}</span>
-                      <span className="text-[10px] font-black text-[#D84040] uppercase tracking-widest">SAVE {courseData.discount}%</span>
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-4 pb-8 border-b-2 border-[#1D1616]/5">
-                    <div className="flex flex-col">
-                      <span className="text-[8px] font-black uppercase opacity-40 mb-1">DATA_SIZE</span>
-                      <div className="flex items-center gap-2">
-                        <Clock className="w-3 h-3 text-[#1D1616]" />
-                        <span className="text-[11px] font-black uppercase">{calculateCourseDuration(courseData)}</span>
-                      </div>
-                    </div>
-                    <div className="flex flex-col">
-                      <span className="text-[8px] font-black uppercase opacity-40 mb-1">MODULE_COUNT</span>
-                      <div className="flex items-center gap-2">
-                        <BookOpen className="w-3 h-3 text-[#1D1616]" />
-                        <span className="text-[11px] font-black uppercase">{calculateNoOfLectures(courseData)} UNITS</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="space-y-4">
-                    {!isEducator && (
-                      <button
-                        onClick={enrollCourse}
-                        className={`w-full py-5 font-black uppercase tracking-[0.4em] text-sm transition-all border-4 border-[#1D1616] ${isAlreadyEnrolled
-                          ? "bg-white text-[#1D1616] cursor-not-allowed opacity-50"
-                          : "bg-[#1D1616] text-white hover:bg-[#D84040] hover:border-[#D84040] shadow-[8px_8px_0_0_#D84040] hover:shadow-[12px_12px_0_0_#1D1616] active:translate-y-0 active:shadow-none"
-                          }`}
-                      >
-                        {isAlreadyEnrolled ? "ENROLLED_STABLE" : "INITIALIZE_PATH"}
-                      </button>
-                    )}
-                    <button className="w-full py-4 border-2 border-[#1D1616]/10 text-[10px] font-black uppercase tracking-widest hover:border-[#1D1616] transition-all flex items-center justify-center gap-3">
-                      <Share2 className="w-3 h-3" /> BROADCAST_NODE
-                    </button>
-                  </div>
-
-                  <div className="pt-6 space-y-4">
-                    <h4 className="text-xs font-black uppercase tracking-widest text-[#1D1616] border-b border-[#1D1616]/10 pb-2">VAULT_INCLUSIONS</h4>
-                    <ul className="space-y-3">
-                      {[
-                        { icon: <ShieldCheck className="w-3 h-3" />, label: "LIFETIME_SERVER_ACCESS" },
-                        { icon: <Zap className="w-3 h-3" />, label: "HANDS_ON_DEPLOYMENT" },
-                        { icon: <Award className="w-3 h-3" />, label: "VERIFIED_COMPLETION_HASH" },
-                        { icon: <Database className="w-3 h-3" />, label: "RAW_RESOURCES_FETCH" }
-                      ].map((item, i) => (
-                        <li key={i} className="flex items-center gap-3 text-[9px] font-black uppercase text-gray-400 group/item">
-                          <span className="text-[#D84040] group-hover/item:scale-125 transition-transform">{item.icon}</span>
-                          <span className="group-hover/item:text-[#1D1616] transition-colors">{item.label}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
               </div>
-
-              {/* Auxiliary Telemetry HUD */}
-              <div className="hidden lg:block p-6 border-4 border-[#1D1616] bg-white space-y-4">
-                <div className="flex justify-between items-center">
-                  <span className="text-[10px] font-black uppercase opacity-40">UPLINK_STATUS</span>
-                  <span className="text-[10px] font-black text-green-600 animate-pulse">● STABLE_LINK</span>
-                </div>
-                <div className="flex gap-1 h-1 w-full bg-[#1D1616]/5">
-                  <div className="h-full bg-[#D84040]" style={{ width: '85%' }}></div>
-                </div>
-                <p className="text-[8px] font-black uppercase opacity-40 leading-tight">
-                  ENCRYPTION: AES_256 <br />
-                  DATA_CENTER: GLOBAL_NODE_01 <br />
-                  LATENCY: 14MS
-                </p>
-              </div>
-
             </div>
           </div>
+        </div>
+      </section>
 
+      {/* 🛳️ MAIN CONTENT HUB */}
+      <main className="max-w-7xl mx-auto px-6 lg:px-12 py-16 grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
+
+        {/* Left Column */}
+        <div className="lg:col-span-7 space-y-16">
+
+          <section className="space-y-6">
+            <div className="flex items-center gap-4">
+              <h2 className="text-xl font-black uppercase italic text-[#1D1616] tracking-tight">Overview</h2>
+              <div className="h-0.5 flex-grow bg-[#4B87F8]/10 rounded-full"></div>
+            </div>
+            <div
+              className="text-base md:text-lg font-bold text-[#1D1616]/40 leading-relaxed uppercase italic space-y-6"
+              dangerouslySetInnerHTML={{ __html: courseData.courseDescription }}
+            />
+          </section>
+
+          <section className="space-y-8">
+            <div className="flex items-center justify-between">
+              <h2 className="text-xl font-black uppercase italic text-[#1D1616] tracking-tight">Curriculum</h2>
+              <span className="text-[9px] font-black text-[#4B87F8] uppercase tracking-widest italic">{calculateNoOfLectures(courseData)} Lessons</span>
+            </div>
+
+            <div className="space-y-4">
+              {courseData.courseContent.map((chapter, index) => (
+                <div key={index} className="bg-white border-2 border-[#4B87F8]/5 rounded-2xl overflow-hidden transition-all duration-300">
+                  <div
+                    className="flex items-center justify-between p-6 cursor-pointer gap-6 hover:bg-[#B0E0E6]/5"
+                    onClick={() => toggleSection(index)}
+                  >
+                    <div className="flex items-center gap-6">
+                      <span className="text-2xl font-black italic text-[#4B87F8]/20 group-hover:text-[#4B87F8]/40 transition-colors">0{index + 1}</span>
+                      <div className="space-y-1">
+                        <h3 className="text-sm md:text-base font-black uppercase italic text-[#1D1616] tracking-tight">{chapter.chapterTitle}</h3>
+                        <div className="flex items-center gap-3 text-[9px] font-black uppercase tracking-widest text-[#4B87F8]/40 italic">
+                          <span>{calculateChapterTime(chapter)}</span>
+                          <span className="w-1 h-1 rounded-full bg-[#B0E0E6]"></span>
+                          <span>{chapter.chapterContent.length} Lessons</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div className={`w-8 h-8 rounded-lg border-2 flex items-center justify-center transition-all duration-300
+                      ${openSections[index] ? 'bg-[#4B87F8] border-[#4B87F8] text-white shadow-md' : 'bg-white border-[#4B87F8]/10 text-[#4B87F8]'}
+                    `}>
+                      <ChevronDown size={14} className={`transition-transform duration-300 ${openSections[index] ? 'rotate-180' : ''}`} />
+                    </div>
+                  </div>
+
+                  <AnimatePresence>
+                    {openSections[index] && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        className="bg-[#B0E0E6]/5 border-t border-[#4B87F8]/5"
+                      >
+                        <div className="p-4 space-y-2">
+                          {chapter.chapterContent.map((lecture, i) => (
+                            <div key={i} className="bg-white p-4 rounded-xl border border-transparent hover:border-[#4B87F8]/10 flex items-center justify-between transition-all">
+                              <div className="flex items-center gap-4 min-w-0">
+                                <span className="text-[9px] font-black text-[#4B87F8]/20">{i + 1 < 10 ? `0${i + 1}` : i + 1}</span>
+                                <span className="text-xs font-black uppercase italic text-[#1D1616]/70 truncate tracking-tight">{lecture.lectureTitle}</span>
+                              </div>
+                              <div className="flex items-center gap-4 shrink-0">
+                                {lecture.isPreviewFree && (
+                                  <button
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      setPlayerData({ videoId: lecture.lectureUrl.split('/').pop() });
+                                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                                    }}
+                                    className="px-3 py-1 bg-[#FFD700] text-[#1D1616] text-[8px] font-black uppercase rounded shadow-sm border border-white"
+                                  >
+                                    Preview
+                                  </button>
+                                )}
+                                <span className="text-[9px] font-black italic opacity-20 uppercase">{humanizeDuration(lecture.lectureDuration * 60 * 1000, { units: ['m'], round: true })}</span>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* Instructor Showcase */}
+          <section className="bg-white rounded-3xl p-10 border-4 border-[#4B87F8]/10 shadow-[20px_20px_0_0_#4B87F805] relative overflow-hidden group hover:border-[#4B87F8] transition-all duration-700">
+            <div className="absolute top-0 right-0 w-64 h-64 bg-[#4B87F8]/5 blur-[100px] -z-0"></div>
+            <div className="relative z-10 flex flex-col md:flex-row items-center gap-10">
+              <div className="w-24 h-24 md:w-32 md:h-32 rounded-2xl border-4 border-[#B0E0E6]/30 overflow-hidden shadow-xl shrink-0">
+                <img src={courseData.educator.imageUrl || assets.profile_icon} className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-1000" />
+              </div>
+              <div className="space-y-4 text-center md:text-left">
+                <div className="space-y-1">
+                  <span className="text-[9px] font-black uppercase tracking-[0.3em] text-[#4B87F8] italic">Senior Instructor</span>
+                  <h2 className="text-2xl md:text-3xl font-black italic uppercase text-[#1D1616] tracking-tighter">
+                    {typeof courseData.educator === 'string' ? "Hecademy Specialist" : (courseData.educator?.name || "Hecademy Specialist")}
+                  </h2>
+                </div>
+                <p className="text-[11px] font-bold text-[#1D1616]/40 uppercase tracking-widest leading-relaxed italic">Industry veteran specializing in scalable architectural protocols and strategic skill mastery systems.</p>
+                <Link to={`/educator/${courseData.educator?._id || courseData.educator}`} className="inline-flex items-center gap-3 px-6 py-2 bg-[#1D1616] text-white text-[9px] font-black uppercase rounded-xl hover:bg-[#4B87F8] transition-all shadow-lg active:scale-95">
+                  Explore Profile <ChevronRight size={14} />
+                </Link>
+              </div>
+            </div>
+          </section>
         </div>
 
-      </div>
+        {/* Right Column (Sticky) */}
+        <div className="lg:col-span-5 relative">
+          <div className="sticky top-20 space-y-8">
+
+            <div className="bg-white rounded-3xl border-2 border-[#4B87F8]/10 shadow-[8px_8px_0_0_#4B87F8]/5 p-8 space-y-8">
+              <div className="flex flex-col gap-4">
+                <div className="flex items-center gap-3">
+                  <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
+                  <span className="text-[9px] font-black uppercase tracking-[0.2em] text-[#4B87F8] italic opacity-40">Entry Program Open</span>
+                </div>
+
+                <div className="flex items-baseline gap-3">
+                  <span className="text-5xl font-black italic text-[#1D1616] tracking-tighter">
+                    {currency}{(courseData.coursePrice - courseData.discount * courseData.coursePrice / 100).toFixed(0)}
+                  </span>
+                  <div className="flex flex-col">
+                    <span className="text-base font-black text-[#4B87F8]/20 line-through leading-none">{currency}{courseData.coursePrice}</span>
+                    <span className="text-[9px] font-black text-[#4B87F8] uppercase tracking-widest mt-1 italic">Save {courseData.discount}%</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="space-y-4">
+                {!isEducator && (
+                  <button
+                    onClick={enrollCourse}
+                    className={`w-full py-5 rounded-2xl font-black uppercase tracking-[0.3em] text-[12px] transition-all duration-300 flex items-center justify-center gap-4 border-2
+                      ${isAlreadyEnrolled
+                        ? 'bg-[#B0E0E6]/10 text-[#4B87F8] border-[#4B87F8]/10 hover:bg-[#4B87F8] hover:text-white'
+                        : 'bg-[#1D1616] text-white border-white hover:bg-[#4B87F8] shadow-lg active:scale-95'
+                      }
+                    `}
+                  >
+                    {isAlreadyEnrolled ? (
+                      <><Monitor size={18} /> Open Course</>
+                    ) : (
+                      <><Zap size={18} className="fill-[#FFD700] text-[#FFD700]" /> Join Now</>
+                    )}
+                  </button>
+                )}
+
+                <button
+                  onClick={async () => {
+                    try {
+                      await navigator.clipboard.writeText(window.location.href);
+                      toast.success("Link copied!");
+                    } catch (err) { }
+                  }}
+                  className="w-full py-4 bg-white border border-[#4B87F8]/10 rounded-2xl text-[9px] font-black uppercase text-[#4B87F8]/50 hover:text-[#4B87F8] transition-all flex items-center justify-center gap-3"
+                >
+                  <Share2 size={14} /> Shared Access
+                </button>
+              </div>
+
+              <div className="pt-6 border-t border-[#4B87F8]/5">
+                <div className="grid grid-cols-1 gap-3">
+                  {[
+                    { icon: <Award className="w-4 h-4" />, label: "Certificate Included" },
+                    { icon: <CheckCircle className="w-4 h-4" />, label: "Full Lifetime Access" },
+                    { icon: <Layers className="w-4 h-4" />, label: "Download Sources" }
+                  ].map((item, i) => (
+                    <div key={i} className="flex items-center gap-4 group/benefit">
+                      <div className="w-8 h-8 rounded-lg bg-[#4B87F8]/5 text-[#4B87F8] flex items-center justify-center group-hover/benefit:bg-[#4B87F8] group-hover/benefit:text-white transition-all">
+                        {item.icon}
+                      </div>
+                      <span className="text-[9px] font-black uppercase text-[#1D1616]/40 group-hover/benefit:text-[#1D1616] transition-colors">{item.label}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Minor Review Box */}
+            {courseData.courseRatings.length > 0 && (
+              <div className="p-6 bg-[#4B87F8] border border-[#FFD700]/10 rounded-2xl space-y-4">
+                <span className="text-[8px] font-black uppercase tracking-widest text-[#FFFFFF] italic">Recent Review</span>
+                <p className="text-[11px] font-bold text-[#1D1616]/60 leading-relaxed uppercase italic">"{courseData.courseRatings[0].feedback}"</p>
+                <div className="flex gap-0.5">
+                  {[...Array(5)].map((_, s) => (
+                    <Star key={s} size={8} className={s < courseData.courseRatings[0].rating ? "text-[#FFD700] fill-[#FFD700]" : "text-[#1D1616]/10"} />
+                  ))}
+                </div>
+              </div>
+            )}
+
+          </div>
+        </div>
+      </main>
+
       <Footer />
+
+      <style>{`
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(75, 135, 248, 0.1); border-radius: 99px; }
+      `}</style>
     </div>
   );
 };

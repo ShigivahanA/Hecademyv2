@@ -1,17 +1,14 @@
 import React, { useContext } from 'react'
-import { useClerk, useUser } from '@clerk/clerk-react'
 import { useNavigate } from 'react-router-dom'
 import { AppContext } from '../../context/AppContext'
 
 const CallToAction = () => {
-  const { openSignIn } = useClerk()
-  const { isSignedIn } = useUser()
-  const { isEducator } = useContext(AppContext)
+  const { isEducator, token } = useContext(AppContext)
   const navigate = useNavigate()
 
   const handleGetStarted = () => {
-    if (!isSignedIn) {
-      openSignIn()
+    if (!token) {
+      navigate('/login')
     } else if (isEducator) {
       navigate('/educator')
       window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -26,66 +23,67 @@ const CallToAction = () => {
   }
 
   return (
-    <div className='py-24 md:py-40 w-full px-4 md:px-16 lg:px-24 flex flex-col items-center relative overflow-hidden' style={{ backgroundColor: '#1D1616' }}>
+    <div className='py-28 md:py-48 w-full px-6 md:px-16 lg:px-24 flex flex-col items-center relative overflow-hidden bg-[#B0E0E6]'>
 
-      {/* Background Decorative Element */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-32 bg-[#8E1616] -rotate-3 opacity-5 pointer-events-none"></div>
+      {/* Background Graphic */}
 
-      {/* Header Module */}
-      <div className="relative z-10 flex flex-col items-center max-w-4xl text-center">
-        <div className="flex items-center gap-3 mb-8">
-          <span className="text-[10px] md:text-xs font-black uppercase tracking-[0.5em]" style={{ color: '#D84040' }}>
-            SYSTEM_OVERRIDE_INITIATED
+      <div className="absolute -top-24 -right-24 w-96 h-96 bg-[#4B87F8]/5 blur-[120px] rounded-full"></div>
+
+      <div className="relative z-10 flex flex-col items-center max-w-5xl text-center">
+        <div className="flex items-center gap-4 mb-10">
+          <div className="w-10 h-[2px] bg-[#4B87F8]"></div>
+          <span className="text-[10px] md:text-xs font-black uppercase tracking-[0.5em] text-[#4B87F8] italic">
+            Start Your Journey
           </span>
+          <div className="w-10 h-[2px] bg-[#4B87F8]"></div>
         </div>
 
-        <h1 className='text-4xl md:text-7xl font-black uppercase italic leading-[0.9] mb-8' style={{ color: '#EEEEEE' }}>
-          Take Control <br />
-          <span className="relative inline-block px-4">
-            Of Your Intel
-            <div className="absolute inset-0 bg-[#EEEEEE] -rotate-1 -z-10 shadow-[6px_6px_0_0_#D84040]"></div>
-            <span className="absolute inset-0 flex items-center justify-center text-[#1D1616] -rotate-1">Of Your Intel</span>
+        <h1 className='text-5xl md:text-8xl font-black uppercase italic leading-[0.85] mb-10 text-[#4B87F8] tracking-tighter'>
+          Your Future <br />
+          <span className="relative inline-block px-10">
+            Starts Now
+            <div className="absolute inset-0 bg-[#FFD700] -rotate-1 -z-10 shadow-[10px_10px_0_0_#4B87F808] rounded-2xl"></div>
           </span>
         </h1>
 
-        <p className='font-bold uppercase tracking-tight opacity-60 max-w-2xl text-sm md:text-lg mb-12' style={{ color: '#EEEEEE' }}>
-          Deploy your cognitive resources with surgical precision. <br /> Master the architecture of modern intelligence.
-        </p>
+        <div className="relative w-full flex flex-col items-center mb-16">
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[200%] h-40 bg-[#FFF] -rotate-2 -z-0"></div>
+          <p className='relative z-10 font-bold uppercase tracking-tight text-[#4B87F8]/60 max-w-2xl text-base md:text-xl leading-relaxed italic'>
+            Stop waiting and start learning. Join our community of over 50,000 students <br className="hidden md:block" /> and gain the skills you need to achieve your goals today.
+          </p>
+        </div>
 
-        {/* Action Controls */}
-        <div className='flex flex-col sm:flex-row items-center gap-8 mt-4'>
+        {/* Interaction Hub */}
+        <div className='flex flex-wrap items-center gap-6 md:gap-10 mt-4 w-full justify-center'>
           <button
             onClick={handleGetStarted}
-            className='group relative px-14 py-5 font-black uppercase tracking-widest text-base transition-all duration-200 hover:-translate-y-1 hover:-translate-x-1 active:translate-x-0 active:translate-y-0 active:shadow-none'
-            style={{
-              backgroundColor: '#D84040',
-              color: '#1D1616',
-              border: '2.5px solid #1D1616',
-              boxShadow: '6px 6px 0px 0px #EEEEEE',
-              transition: 'all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275)'
-            }}
+            className='group relative px-12 md:px-16 py-5 md:py-6 bg-[#4B87F8] text-white rounded-[2.5rem] font-black uppercase tracking-[0.3em] text-xs md:text-sm shadow-[10px_10px_0_0_#FFD700] hover:shadow-none hover:translate-x-1 hover:translate-y-1 transition-all duration-300 active:scale-95'
           >
-            <span className="relative z-10">Deploy_Now</span>
-            <div className="absolute inset-0 bg-white translate-x-[2px] translate-y-[2px] -z-10 group-hover:translate-x-0 group-hover:translate-y-0 transition-all opacity-0 group-hover:opacity-20"></div>
+            <span className="relative z-10 flex items-center gap-3">
+              Get Started Now
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </span>
           </button>
 
           <button
             onClick={handleLearnMore}
-            className='px-4 py-2 text-sm font-black uppercase tracking-[0.3em] border-b-4 transition-all duration-200 hover:tracking-[0.5em] hover:text-[#D84040] hover:border-b-[#D84040] group active:translate-y-1'
-            style={{ color: '#EEEEEE', borderBottomColor: '#EEEEEE' }}
+            className='px-8 py-4 text-[10px] md:text-xs font-black uppercase tracking-[0.4em] text-[#4B87F8] border-b-4 border-[#FFD700] hover:border-[#4B87F8] hover:tracking-[0.6em] transition-all duration-300 group'
           >
-            Explore_Archives
+            Explore Courses
           </button>
         </div>
 
-        {/* Bottom Technical Decal */}
-        <div className="mt-20 flex gap-4 opacity-20">
-          <div className="w-12 h-1 bg-white"></div>
-          <div className="w-4 h-1 bg-white"></div>
-          <div className="w-2 h-1 bg-white"></div>
+        {/* Systematic Detail */}
+        <div className="mt-28 flex flex-col items-center gap-4 opacity-50">
+          <div className="text-[9px] font-black uppercase tracking-[1em] text-[#4B87F8]">SYSTEM_STATUS: ONLINE</div>
+          <div className="flex gap-2">
+            <div className="w-2 h-2 rounded-full bg-[#4B87F8]"></div>
+            <div className="w-2 h-2 rounded-full bg-[#FFD700]"></div>
+            <div className="w-2 h-2 rounded-full bg-[#B0E0E6]"></div>
+          </div>
         </div>
       </div>
-    </div>
+    </div >
   )
 }
 

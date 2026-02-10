@@ -21,34 +21,34 @@ export const useToast = () => {
     return context;
 };
 
-// Tactical Toast Component
+// Premium Notification Component
 const CustomToast = ({ toast, onRemove }) => {
     const { id, type, message, duration = 4000 } = toast;
 
     const typeConfigs = {
         success: {
-            color: "#22c55e",
+            color: "#4B87F8",
             icon: <ShieldCheck size={18} />,
-            label: "SYNC_COMPLETE",
-            id: "0x7E12"
+            label: "Success",
+            bgColor: "rgba(75, 135, 248, 0.05)"
         },
         error: {
-            color: "#D84040",
+            color: "#ef4444",
             icon: <XOctagon size={18} />,
-            label: "TRANSMISSION_ERROR",
-            id: "0xE901"
+            label: "Alert",
+            bgColor: "rgba(239, 68, 68, 0.05)"
         },
         warning: {
-            color: "#f59e0b",
+            color: "#FFD700",
             icon: <AlertTriangle size={18} />,
-            label: "SYSTEM_CAUTION",
-            id: "0xA442"
+            label: "Caution",
+            bgColor: "rgba(255, 215, 0, 0.05)"
         },
         info: {
-            color: "#06b6d4",
+            color: "#B0E0E6",
             icon: <Activity size={18} />,
-            label: "NODAL_METADATA",
-            id: "0xBC05"
+            label: "Update",
+            bgColor: "rgba(176, 224, 230, 0.1)"
         }
     };
 
@@ -62,55 +62,49 @@ const CustomToast = ({ toast, onRemove }) => {
             exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.2 } }}
             className="group relative"
         >
-            {/* Glow Backdrop */}
+            {/* Premium Card */}
             <div
-                className="absolute inset-0 blur-xl opacity-20 rounded-xl"
-                style={{ backgroundColor: config.color }}
-            ></div>
-
-            {/* Industrial Card */}
-            <div
-                className="relative bg-[#1D1616] border-[1.5px] p-4 pr-10 rounded-xl flex items-start gap-4 shadow-2xl overflow-hidden min-w-[320px] max-w-md"
+                className="relative bg-white border-2 p-5 pr-12 rounded-3xl flex items-center gap-5 shadow-[0_20px_40px_-15px_rgba(75,135,248,0.15)] overflow-hidden min-w-[340px] max-w-md"
                 style={{ borderColor: `${config.color}22` }}
             >
-                {/* Visual Scanner line */}
+                {/* Left Accent */}
                 <div
-                    className="absolute left-0 top-0 bottom-0 w-1"
+                    className="absolute left-0 top-0 bottom-0 w-1.5"
                     style={{ backgroundColor: config.color }}
                 ></div>
 
                 <div
-                    className="shrink-0 w-10 h-10 rounded-lg flex items-center justify-center border border-white/5 bg-white/[0.02]"
-                    style={{ color: config.color }}
+                    className="shrink-0 w-12 h-12 rounded-2xl flex items-center justify-center border-2 border-transparent transition-all duration-500"
+                    style={{ backgroundColor: config.bgColor, color: config.color }}
                 >
                     {config.icon}
                 </div>
 
-                <div className="flex-1 space-y-1.5 pt-0.5">
+                <div className="flex-1 space-y-1">
                     <div className="flex items-center gap-2">
-                        <span className="text-[9px] font-black uppercase tracking-[0.3em] italic" style={{ color: config.color }}>
+                        <span className="text-[10px] font-black uppercase tracking-[0.2em]" style={{ color: config.color }}>
                             {config.label}
                         </span>
-                        <div className="w-1 h-1 rounded-full bg-white/10"></div>
-                        <span className="text-[8px] font-bold text-white/30 uppercase tracking-widest">
-                            ID: {config.id}__{id.slice(-4).toUpperCase()}
+                        <div className="w-1 h-1 rounded-full opacity-20" style={{ backgroundColor: config.color }}></div>
+                        <span className="text-[8px] font-bold opacity-30 uppercase tracking-widest text-[#4B87F8]">
+                            Hecademy Status
                         </span>
                     </div>
 
-                    <p className="text-[11px] font-bold text-white leading-relaxed tracking-wide">
+                    <p className="text-[12px] font-bold text-[#4B87F8]/80 leading-snug tracking-tight">
                         {message}
                     </p>
                 </div>
 
                 <button
                     onClick={onRemove}
-                    className="absolute top-3 right-3 text-white/20 hover:text-white transition-colors"
+                    className="absolute top-4 right-4 text-[#4B87F8]/20 hover:text-[#4B87F8] hover:bg-[#B0E0E6]/10 p-1.5 rounded-lg transition-all"
                 >
-                    <X size={14} />
+                    <X size={16} />
                 </button>
 
-                {/* Scanline Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-b from-transparent via-white/[0.02] to-transparent w-full h-[50%] animate-toast-scan pointer-events-none"></div>
+                {/* Subtle Shine Effect */}
+                <div className="absolute top-0 -left-[100%] w-full h-full bg-gradient-to-r from-transparent via-white/40 to-transparent group-hover:left-[100%] transition-all duration-1000"></div>
             </div>
         </motion.div>
     );

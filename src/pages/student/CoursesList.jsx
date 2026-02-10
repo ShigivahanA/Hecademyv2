@@ -63,114 +63,121 @@ const CoursesList = () => {
   }
 
   return (
-    <div className="bg-[#F5F5F7]">
+    <div className="bg-white selection:bg-[#4B87F8]/10 selection:text-[#4B87F8]">
       <div className="relative md:px-36 px-8 py-20 text-left min-h-screen">
 
-        {/* Environment Header */}
-        <div className="flex flex-col gap-2 mb-10">
-          <div className="flex items-center gap-3">
-            <span className="w-2 h-2 bg-[#D84040]"></span>
-            <span className="text-[10px] font-black uppercase tracking-[0.5em] text-[#1D1616]/40">ARCHIVE_INDEX // MASTER_REGISTRY</span>
+        {/* Header Node */}
+        <div className="flex flex-col gap-4 mb-16 border-b-4 border-[#4B87F8]/5 pb-10">
+          <div className="flex items-center gap-4">
+            <div className="w-12 h-1 bg-[#4B87F8]"></div>
+            <span className="text-[10px] md:text-xs font-black uppercase tracking-[0.5em] text-[#4B87F8] italic">Courses</span>
           </div>
-          <h1 className="text-4xl md:text-7xl font-black uppercase italic tracking-tighter text-[#1D1616] leading-none">
-            COURSE_<span className="text-[#D84040]">CATALOG</span>
+          <h1 className="text-4xl md:text-8xl font-black uppercase italic tracking-tighter text-[#1D1616] leading-[0.85]">
+            COURSE <span className="text-[#4B87F8]">CATALOG</span>
           </h1>
-          <div className="flex items-center gap-2 mt-2">
-            <span onClick={() => navigate("/")} className="text-[10px] font-black uppercase text-[#D84040] cursor-pointer hover:underline">ROOT_DIR</span>
-            <span className="text-[10px] font-black opacity-20">/</span>
-            <span className="text-[10px] font-black uppercase opacity-60">ARCHIVE_LIST</span>
+          <div className="flex items-center gap-4 mt-6">
+            <span onClick={() => navigate("/")} className="text-[10px] font-black uppercase text-[#4B87F8] cursor-pointer hover:bg-[#B0E0E6]/20 px-3 py-1 rounded transition-all">HOME</span>
+            <span className="text-[10px] font-black text-[#4B87F8]/20">/</span>
+            <span className="text-[10px] font-black uppercase text-[#4B87F8]/40 italic tracking-widest">Library</span>
           </div>
         </div>
 
-        {/* Search Operations Row */}
-        <div className="flex flex-col md:flex-row items-center gap-6 w-full mb-16 border-y-4 border-[#1D1616] py-6 bg-white shadow-[8px_8px_0_0_rgba(29,22,22,0.02)]">
-          <div className="flex flex-col px-6 border-r-4 border-[#1D1616] hidden md:flex">
-            <span className="text-[8px] font-black uppercase tracking-widest opacity-40">SEARCH_QUERY_OP</span>
-            <span className="text-[10px] font-black uppercase text-[#1D1616]">INIT_SEARCH_PROTOCOL</span>
+        {/* Search Operations Environment */}
+        <div className="flex flex-col md:flex-row items-center gap-8 w-full mb-20 p-8 bg-[#B0E0E6]/10 border-4 border-[#4B87F8]/5 rounded-[3.5rem] shadow-sm">
+          <div className="flex flex-col px-8 border-r-4 border-[#4B87F8]/10 hidden md:flex">
+            <span className="text-[9px] font-black uppercase tracking-[0.4em] text-[#4B87F8]/30 mb-1">FILTER</span>
+            <span className="text-[12px] font-black uppercase text-[#1D1616] italic">Search Catalog</span>
           </div>
-          <div className="flex-grow w-full md:w-auto px-4">
+          <div className="flex-grow w-full md:w-auto">
             <SearchBar data={input} />
           </div>
-          <div className="hidden lg:flex gap-2 px-6">
-            {[...Array(4)].map((_, i) => (
-              <div key={i} className="w-1 h-8 bg-[#1D1616]/10"></div>
+          <div className="hidden lg:flex gap-2 px-8">
+            {[...Array(6)].map((_, i) => (
+              <div key={i} className="w-1.5 h-10 bg-[#4B87F8]/5" style={{ opacity: 0.1 + (i * 0.1) }}></div>
             ))}
           </div>
         </div>
 
-        {/* Search Filter Chip */}
+        {/* Filter Indicator Label */}
         {input && (
-          <div className="inline-flex items-center gap-4 px-6 py-2 border-4 border-[#1D1616] bg-white shadow-[4px_4px_0_0_#D84040] mb-16">
-            <span className="text-[10px] font-black uppercase tracking-widest text-[#1D1616]">FILTER: {input}</span>
-            <img
+          <div className="inline-flex items-center gap-8 px-10 py-4 bg-white border-2 border-[#4B87F8]/10 rounded-[2rem] shadow-[10px_10px_0_0_#4B87F805] mb-20 animate-in fade-in slide-in-from-left-4 duration-500">
+            <div className="flex flex-col">
+              <span className="text-[9px] font-black uppercase tracking-widest text-[#4B87F8]/40">Active Filter</span>
+              <span className="text-sm font-black uppercase text-[#1D1616] italic tracking-tighter">Searching: {input}</span>
+            </div>
+            <button
               onClick={() => navigate("/course-list")}
-              className="w-3 h-3 cursor-pointer hover:scale-125 transition-transform"
-              src={assets.cross_icon}
-              alt="clear filter"
-            />
+              className="px-10 py-4 bg-[#1D1616] text-white font-black uppercase tracking-widest text-[10px] rounded-2xl hover:bg-[#4B87F8] shadow-[6px_6px_0_0_#FFD700] hover:shadow-none translate-y-0 hover:translate-x-1 hover:translate-y-1 transition-all"
+            >
+              Clear Search
+            </button>
           </div>
         )}
 
-        {/* ✅ Recommendations Section */}
+        {/* ✅ Dynamic Recommendations Module */}
         {userData && !isEducator && (
-          <div className="mb-24">
-            <div className="flex items-center gap-4 mb-10">
-              <div className="h-0.5 flex-grow bg-[#1D1616]/10"></div>
-              <h2 className="text-xl font-black uppercase italic px-4 py-2 border-2 border-[#1D1616] bg-[#1D1616] text-white">
-                INTEL_REC // RECOMMENDED
+          <div className="mb-32">
+            <div className="flex items-center gap-8 mb-16">
+              <div className="h-1 flex-grow bg-gradient-to-r from-transparent to-[#4B87F8]/10 rounded-full"></div>
+              <h2 className="text-2xl md:text-3xl font-black uppercase italic px-10 py-4 border-2 border-[#4B87F8]/10 bg-white text-[#4B87F8] rounded-3xl shadow-sm tracking-tighter">
+                Recommended <span className="text-[#1D1616]">For You</span>
+                <div className="w-12 h-1 bg-[#FFD700] mx-auto mt-2 rounded-full"></div>
               </h2>
-              <div className="h-0.5 flex-grow bg-[#1D1616]/10"></div>
+              <div className="h-1 flex-grow bg-gradient-to-l from-transparent to-[#4B87F8]/10 rounded-full"></div>
             </div>
 
             {loadingRecommendations ? (
               <Loading />
             ) : recommendationError ? (
-              <div className="p-8 bg-white border-4 border-[#1D1616] shadow-[8px_8px_0_0_#D84040]">
-                <div className="flex items-center gap-3 mb-4 text-[#D84040]">
-                  <span className="animate-pulse">●</span>
-                  <h3 className="font-black uppercase tracking-widest text-sm">Engine Warmup in Progress</h3>
+              <div className="p-12 bg-[#B0E0E6]/5 border-4 border-[#4B87F8]/5 rounded-[3rem] shadow-inner text-center">
+                <div className="flex items-center justify-center gap-4 mb-6 text-[#4B87F8]">
+                  <div className="w-3 h-3 bg-[#4B87F8] rounded-full animate-ping"></div>
+                  <h3 className="font-black uppercase tracking-[0.5em] text-sm">Loading...</h3>
                 </div>
-                <p className="text-[11px] font-bold text-gray-400 uppercase leading-relaxed max-w-lg">
-                  Recommendation service initialization detected. Mapping user synaptic weights. Expected data availability: T-60s.
+                <p className="text-[11px] font-black text-[#4B87F8]/30 uppercase tracking-[0.2em] italic max-w-lg mx-auto">
+                  We're finding the best courses for you. Please wait.
                 </p>
               </div>
             ) : recommendations && recommendations.length > 0 ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-10">
                 {recommendations.map((course, index) => (
-                  <div key={String(course._id || index)} className="hover:-translate-y-2 transition-transform duration-300">
+                  <div key={String(course._id || index)} className="group">
                     <CourseCard course={course} />
                   </div>
                 ))}
               </div>
             ) : (
-              <div className="p-10 border-4 border-[#1D1616] border-dashed text-center">
-                <p className="text-[10px] font-black uppercase tracking-[0.4em] opacity-40">NO_SUITABLE_INTELLIGENCE_MATCHED</p>
+              <div className="p-20 border-4 border-[#4B87F8]/5 border-dashed rounded-[3.5rem] text-center bg-[#B0E0E6]/5">
+                <p className="text-[11px] font-black uppercase tracking-[0.5em] text-[#4B87F8]/20 italic">No recommendations yet</p>
               </div>
             )}
           </div>
         )}
 
-        {/* ✅ Normal Course List */}
-        <div className="mb-24">
-          <div className="flex items-center justify-between mb-10 border-l-8 border-[#D84040] pl-6">
-            <div>
-              <h2 className="text-3xl font-black uppercase italic text-[#1D1616]">
+        {/* ✅ Primary Program Catalog Grid */}
+        <div className="mb-32">
+          <div className="flex items-center justify-between mb-16 border-b-4 border-[#4B87F8]/5 pb-10">
+            <div className="space-y-3">
+              <h2 className="text-3xl md:text-5xl font-black uppercase italic text-[#1D1616] tracking-tighter">
                 {userData && !isEducator
-                  ? "SYSTEM_REGISTRY"
-                  : "HECADEMY_ARCHIVE"}
+                  ? <><span className="text-[#4B87F8]">MY</span> COURSES</>
+                  : <><span className="text-[#4B87F8]">ALL</span> COURSES</>}
               </h2>
-              <p className="text-[10px] font-black uppercase opacity-40 tracking-widest mt-1">TOTAL_RECORDS: {filteredCourse.length}</p>
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-[2px] bg-[#FFD700]"></div>
+                <p className="text-[10px] font-black uppercase text-[#4B87F8]/40 tracking-[0.4em] italic">Total Courses: {filteredCourse.length}</p>
+              </div>
             </div>
-            <div className="hidden md:flex gap-1">
-              {[...Array(5)].map((_, i) => (
-                <div key={i} className="w-1.5 h-6 bg-[#1D1616]/10"></div>
+            <div className="hidden md:flex gap-2">
+              {[...Array(6)].map((_, i) => (
+                <div key={i} className="w-2 h-10 bg-[#B0E0E6]/20 rounded-full" style={{ opacity: 1 - (i * 0.15) }}></div>
               ))}
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-12">
             {filteredCourse.map((course, index) => (
-              <div key={index} className="hover:-translate-y-2 transition-transform duration-300">
+              <div key={index}>
                 <CourseCard course={course} />
               </div>
             ))}

@@ -216,16 +216,16 @@ const StudentDashboard = () => {
 
   if (!userData) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-gray-50 p-6">
-        <div className="bg-white p-10 rounded-3xl shadow-2xl text-center max-w-md border border-gray-100">
-          <div className="w-16 h-16 bg-red-50 rounded-2xl flex items-center justify-center text-red-500 mx-auto mb-6">
+      <div className="min-h-screen flex flex-col items-center justify-center bg-[#B0E0E6]/10 p-6">
+        <div className="bg-white p-10 rounded-3xl shadow-2xl text-center max-w-md border border-[#4B87F8]/10">
+          <div className="w-16 h-16 bg-[#B0E0E6]/20 rounded-2xl flex items-center justify-center text-[#4B87F8] mx-auto mb-6">
             <LogOut size={32} />
           </div>
-          <h1 className="text-3xl font-black text-gray-800 mb-4">Unauthorized</h1>
-          <p className="text-gray-500 mb-8 font-medium italic">Please establish a secure connection by logging in to access your command dashboard.</p>
+          <h1 className="text-3xl font-black text-[#4B87F8] mb-4">Unauthorized</h1>
+          <p className="text-[#4B87F8]/60 mb-8 font-medium italic">Please log in to access your student dashboard.</p>
           <button
             onClick={() => navigate('/')}
-            className="w-full py-4 bg-[#1D1616] text-white rounded-xl font-black uppercase tracking-widest text-xs hover:bg-[#D84040] transition-all shadow-xl shadow-black/10"
+            className="w-full py-4 bg-[#4B87F8] text-white rounded-xl font-black uppercase tracking-widest text-xs hover:bg-[#FFD700] hover:text-[#4B87F8] transition-all shadow-xl shadow-[#4B87F8]/10"
           >
             Return Home
           </button>
@@ -244,39 +244,48 @@ const StudentDashboard = () => {
     : 0;
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] overflow-x-hidden selection:bg-[#D84040]/10 selection:text-[#D84040]">
+    <div className="min-h-screen bg-[#B0E0E6]/10 flex flex-col selection:bg-[#4B87F8]/10 selection:text-[#4B87F8] relative overflow-hidden">
+      {/* 🌀 Background Decorative Elements */}
+      <div className="absolute top-0 left-0 w-full h-full opacity-[0.03] pointer-events-none overflow-hidden">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[150%] h-[150%] rotate-12 border-[100px] border-[#4B87F8]"></div>
+        <div className="absolute top-0 right-0 w-[500px] h-[500px] border-[50px] border-[#4B87F8] rounded-full translate-x-1/2 -translate-y-1/2"></div>
+      </div>
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
+      <main className="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
 
         {/* 🚀 Welcome Hero Section */}
-        <section className="relative overflow-hidden bg-[#1D1616] rounded-[2rem] md:rounded-[2.5rem] p-6 sm:p-10 md:p-14 lg:p-20 shadow-2xl text-white group">
-          <div className="absolute top-0 right-0 w-full md:w-[40%] h-full bg-gradient-to-l from-[#D84040]/10 md:from-[#D84040]/20 to-transparent pointer-events-none"></div>
-          <div className="absolute top-[-20%] right-[-10%] w-[500px] h-[500px] bg-[#D84040]/5 blur-[120px] rounded-full group-hover:bg-[#D84040]/10 transition-all duration-1000"></div>
+        <section className="relative overflow-hidden bg-white border-[4px] border-[#4B87F8] rounded-[2.5rem] p-8 sm:p-12 shadow-[20px_20px_0_0_#4B87F8] hover:shadow-[24px_24px_0_0_#FFD700] transition-all duration-500 group">
+          <div className="absolute top-0 right-0 w-full md:w-[40%] h-full bg-gradient-to-l from-[#4B87F8]/5 to-transparent pointer-events-none"></div>
 
-          <div className="relative z-10 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-8 md:gap-12">
-            <div className="space-y-4 md:space-y-6 max-w-2xl">
-              <div className="flex items-center gap-3">
-                <div className="w-8 md:w-12 h-1 bg-[#D84040]"></div>
-                <span className="text-[9px] md:text-xs font-black uppercase tracking-[0.4em] text-[#D84040] italic leading-none">Command_Dashboard_V.02</span>
+          <div className="relative z-10 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-10">
+            <div className="space-y-6 max-w-2xl">
+              <div className="flex items-center gap-3 px-4 py-1.5 bg-[#B0E0E6]/10 border-2 border-[#4B87F8]/10 rounded-xl w-fit">
+                <Layout size={14} className="text-[#4B87F8] animate-pulse" />
+                <span className="text-[10px] font-black uppercase tracking-[0.4em] text-[#4B87F8]">Learning Dashboard</span>
               </div>
-              <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-black italic tracking-tighter uppercase leading-[0.9] sm:leading-[0.85]">
+
+              <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-black italic tracking-tighter uppercase leading-[0.8] text-[#4B87F8]">
                 Welcome Back,<br />
-                <span className="text-[#D84040]">{userData.name.split(' ')[0]}</span>
+                <span className="relative inline-block mt-2">
+                  {userData.name.split(' ')[0]}
+                  <div className="absolute -bottom-2 left-0 w-full h-3 bg-[#FFD700] -z-10 skew-x-[-20deg]"></div>
+                </span>
               </h1>
-              <p className="text-gray-400 font-medium text-sm md:text-lg leading-relaxed max-w-lg">
-                Your learning operation is currently at <span className="text-white font-black">{avgCompletionRate}%</span> synchronization. Establishing next nodal points...
+
+              <p className="text-[#4B87F8]/60 font-medium text-base md:text-xl leading-relaxed max-w-lg italic">
+                Your progress is at <span className="text-[#4B87F8] font-black">{avgCompletionRate}%</span>. Keep reaching for your goals!
               </p>
             </div>
 
-            <div className="flex items-center gap-4 md:gap-6 bg-white/5 backdrop-blur-xl p-6 md:p-8 rounded-2xl md:rounded-[2rem] border border-white/10 shadow-2xl group/streak w-full lg:w-auto">
+            <div className="flex items-center gap-6 bg-[#B0E0E6]/10 p-8 rounded-[2rem] border-[3px] border-[#4B87F8]/10 shadow-inner group/streak w-full lg:w-auto">
               <div className="relative shrink-0">
-                <Flame size={48} className={`md:w-14 md:h-14 text-[#D84040] transition-transform duration-500 group-hover/streak:scale-125 ${streakCount > 0 ? 'animate-pulse' : 'opacity-20'}`} />
-                {streakCount > 0 && <div className="absolute inset-0 bg-[#D84040]/20 blur-xl rounded-full"></div>}
+                <Flame size={48} className={`md:w-16 md:h-16 text-[#FFD700] transition-transform duration-500 group-hover/streak:scale-125 ${streakCount > 0 ? 'animate-pulse' : 'opacity-20'}`} />
+                {streakCount > 0 && <div className="absolute inset-0 bg-[#FFD700]/10 blur-xl rounded-full"></div>}
               </div>
               <div>
-                <p className="text-[9px] md:text-[10px] font-black uppercase tracking-[0.3em] text-gray-500 mb-1">Learning_Streak</p>
-                <p className="text-3xl md:text-4xl font-black italic text-white leading-none">
-                  {streakCount} <span className="text-xs md:text-sm uppercase tracking-widest text-[#D84040] ml-1">Days</span>
+                <p className="text-[10px] font-black uppercase tracking-[0.3em] text-[#4B87F8]/40 mb-1">Current Streak</p>
+                <p className="text-4xl md:text-5xl font-black italic text-[#4B87F8] leading-none">
+                  {streakCount} <span className="text-sm md:text-base uppercase tracking-widest text-[#FFD700] ml-1">Days</span>
                 </p>
               </div>
             </div>
@@ -286,128 +295,129 @@ const StudentDashboard = () => {
         {/* 📊 Intelligence Grid (Bento Style) */}
         <section className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
 
-          {/* 📊 Tactical Nodal Analytics */}
-          <div className="md:col-span-4 bg-[#1D1616] rounded-[2rem] md:rounded-[2.5rem] p-6 sm:p-8 shadow-2xl relative overflow-hidden group min-h-[380px] flex flex-col transition-all duration-500 hover:shadow-[#D84040]/5">
-            {/* Background scanner effect */}
-            <div className="absolute inset-0 opacity-[0.03] pointer-events-none" style={{ backgroundImage: 'linear-gradient(#D84040 1px, transparent 1px), linear-gradient(90deg, #D84040 1px, transparent 1px)', backgroundSize: '40px 40px' }}></div>
-            <div className="absolute -top-12 -right-12 w-48 h-48 bg-[#D84040]/10 blur-[80px] rounded-full group-hover:bg-[#D84040]/15 transition-all duration-1000"></div>
+          {/* 📊 Progress Overview */}
+          <div className="md:col-span-4 bg-white rounded-[2.5rem] p-8 shadow-[16px_16px_0_0_#4B87F8] border-[4px] border-[#4B87F8] relative overflow-hidden group min-h-[400px] flex flex-col transition-all duration-500 hover:shadow-[20px_20px_0_0_#FFD700]">
+            <div className="absolute inset-0 opacity-[0.02] pointer-events-none" style={{ backgroundImage: 'linear-gradient(#4B87F8 1px, transparent 1px), linear-gradient(90deg, #4B87F8 1px, transparent 1px)', backgroundSize: '40px 40px' }}></div>
 
-            <div className="flex flex-row justify-between items-center gap-4 mb-6 relative z-10 shrink-0">
+            <div className="flex flex-row justify-between items-center gap-4 mb-8 relative z-10 shrink-0">
               <div className="space-y-1">
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-0.5 bg-[#D84040]"></div>
-                  <h3 className="text-lg md:text-xl font-black italic text-white uppercase tracking-tighter leading-none">
-                    Nodal_Analytics
+                  <div className="w-10 h-1 bg-[#4B87F8]"></div>
+                  <h3 className="text-xl md:text-2xl font-black italic text-[#4B87F8] uppercase tracking-tighter leading-none">
+                    Learning Progress
                   </h3>
                 </div>
-                <p className="text-[8px] font-bold text-gray-500 uppercase tracking-[0.4em] italic pl-11">Sync_Matrix_V.08</p>
+                <p className="text-[10px] font-black text-[#4B87F8]/40 uppercase tracking-[0.4em] italic pl-12">Session Analytics</p>
               </div>
 
-              <div className="hidden xs:flex px-4 py-2 bg-white/5 border border-white/10 rounded-xl items-center gap-2">
-                <Activity size={12} className="text-[#D84040] animate-pulse" />
-                <span className="text-[8px] font-black text-white/40 uppercase tracking-widest">Live_Scanner</span>
+              <div className="hidden xs:flex px-4 py-2 bg-[#B0E0E6]/10 border-[2px] border-[#4B87F8]/10 rounded-xl items-center gap-3">
+                <Activity size={14} className="text-[#4B87F8] animate-pulse" />
+                <span className="text-[10px] font-black text-[#4B87F8] uppercase tracking-widest">Live Sync</span>
               </div>
             </div>
 
-            <div className="flex-1 min-h-[220px] relative z-10">
+            <div className="flex-1 min-h-[250px] relative z-10">
               <DashboardChart data={progressData} />
             </div>
           </div>
 
           {/* Stat Cards (Right Column) */}
           <div className="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 gap-6">
-            <div className="bg-white rounded-[2rem] p-6 md:p-8 border border-gray-100 shadow-sm hover:shadow-xl transition-all min-h-[160px] md:h-auto group flex flex-col justify-center">
-              <div className="flex justify-between items-start mb-4 md:mb-6">
-                <div className="w-10 h-10 md:w-12 md:h-12 rounded-2xl bg-blue-50 flex items-center justify-center text-blue-500 group-hover:bg-blue-500 group-hover:text-white transition-all duration-500">
-                  <BookOpen size={20} />
+            <div className="bg-white rounded-[2rem] p-8 border-[4px] border-[#4B87F8] shadow-[12px_12px_0_0_#4B87F8] hover:shadow-[16px_16px_0_0_#FFD700] transition-all group flex flex-col justify-center relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-1/2 h-full bg-[#4B87F8]/5 skew-x-[-20deg] translate-x-12"></div>
+              <div className="flex justify-between items-start mb-6 relative z-10">
+                <div className="w-14 h-14 rounded-2xl bg-[#B0E0E6]/20 flex items-center justify-center text-[#4B87F8] group-hover:bg-[#4B87F8] group-hover:text-white border-[2px] border-[#4B87F8]/10 transition-all duration-500">
+                  <BookOpen size={24} />
                 </div>
-                <ArrowUpRight size={18} className="text-gray-200 group-hover:text-gray-400" />
+                <ArrowUpRight size={20} className="text-[#4B87F8]/40 opacity-0 group-hover:opacity-100 transition-opacity" />
               </div>
-              <h4 className="text-[9px] md:text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Total_Enrollments</h4>
-              <p className="text-3xl md:text-4xl font-black italic tracking-tighter text-gray-800">{totalCourses}</p>
+              <div className="relative z-10">
+                <h4 className="text-[10px] font-black text-[#4B87F8]/40 uppercase tracking-widest mb-1">Enrolled Courses</h4>
+                <p className="text-4xl md:text-5xl font-black italic tracking-tighter text-[#4B87F8]">{totalCourses}</p>
+              </div>
             </div>
 
-            <div className="bg-white rounded-[2rem] p-6 md:p-8 border border-gray-100 shadow-sm hover:shadow-xl transition-all min-h-[160px] md:h-auto group flex flex-col justify-center">
-              <div className="flex justify-between items-start mb-4 md:mb-6">
-                <div className="w-10 h-10 md:w-12 md:h-12 rounded-2xl bg-green-50 flex items-center justify-center text-green-500 group-hover:bg-green-500 group-hover:text-white transition-all duration-500">
-                  <CheckCircle size={20} />
+            <div className="bg-white rounded-[2rem] p-8 border-[4px] border-[#4B87F8] shadow-[12px_12px_0_0_#4B87F8] hover:shadow-[16px_16px_0_0_#FFD700] transition-all group flex flex-col justify-center relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-1/2 h-full bg-green-500/5 skew-x-[-20deg] translate-x-12"></div>
+              <div className="flex justify-between items-start mb-6 relative z-10">
+                <div className="w-14 h-14 rounded-2xl bg-green-50 flex items-center justify-center text-green-500 group-hover:bg-green-500 group-hover:text-white border-[2px] border-green-500/10 transition-all duration-500">
+                  <CheckCircle size={24} />
                 </div>
-                <Trophy size={18} className="text-gray-200 group-hover:text-green-500" />
+                <Trophy size={20} className="text-green-500/40 opacity-0 group-hover:opacity-100 transition-opacity" />
               </div>
-              <h4 className="text-[9px] md:text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Units_Finalized</h4>
-              <p className="text-3xl md:text-4xl font-black italic tracking-tighter text-gray-800">{completedCourses}</p>
+              <div className="relative z-10">
+                <h4 className="text-[10px] font-black text-[#4B87F8]/40 uppercase tracking-widest mb-1">Courses Completed</h4>
+                <p className="text-4xl md:text-5xl font-black italic tracking-tighter text-[#4B87F8]">{completedCourses}</p>
+              </div>
             </div>
           </div>
 
           {/* Certificates Section */}
-          <div className="sm:col-span-2 md:col-span-2 bg-[#F3F4F6] rounded-[2rem] p-8 border border-gray-200 shadow-inner group overflow-hidden relative min-h-[250px] md:h-[300px] flex flex-col justify-center">
-            <div className="absolute right-[-20px] bottom-[-20px] opacity-5 rotate-12 group-hover:rotate-0 transition-transform duration-1000">
-              <Award size={180} strokeWidth={1} />
+          <div className="sm:col-span-2 md:col-span-2 bg-[#B0E0E6]/10 rounded-[2rem] p-8 border border-[#4B87F8]/10 shadow-inner group overflow-hidden relative min-h-[250px] md:h-[300px] flex flex-col justify-center">
+            <div className="absolute right-[-20px] bottom-[-20px] opacity-10 rotate-12 group-hover:rotate-0 transition-transform duration-1000">
+              <Award size={180} strokeWidth={1} className="text-[#4B87F8]" />
             </div>
             <div className="relative z-10 space-y-4 md:space-y-6">
-              <div className="w-14 h-14 md:w-16 md:h-16 rounded-2xl bg-white flex items-center justify-center text-amber-500 shadow-xl shadow-black/5 mb-2 md:mb-4 border border-gray-200">
+              <div className="w-14 h-14 md:w-16 md:h-16 rounded-2xl bg-white flex items-center justify-center text-[#FFD700] shadow-xl shadow-[#4B87F8]/5 mb-2 md:mb-4 border border-[#4B87F8]/10">
                 <Award size={28} strokeWidth={2.5} />
               </div>
               <div>
-                <h4 className="text-[9px] md:text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Issued_Credentials</h4>
-                <p className="text-4xl md:text-5xl font-black italic tracking-tighter text-gray-800">{totalCerts}</p>
+                <h4 className="text-[9px] md:text-[10px] font-black text-[#4B87F8]/40 uppercase tracking-widest mb-1">Certificates</h4>
+                <p className="text-4xl md:text-5xl font-black italic tracking-tighter text-[#4B87F8]">{totalCerts}</p>
               </div>
               <button
                 onClick={() => navigate('/my-enrollments')}
-                className="flex items-center gap-2 text-[9px] md:text-[10px] font-black uppercase text-[#D84040] hover:translate-x-2 transition-transform"
+                className="flex items-center gap-2 text-[9px] md:text-[10px] font-black uppercase text-[#4B87F8] hover:translate-x-2 transition-transform"
               >
-                View_Archive <ChevronRight size={14} />
+                View All <ChevronRight size={14} />
               </button>
             </div>
           </div>
 
-          {/* 🗓️ Tactical Temporal Sync (Calendar Node) */}
-          <div className="sm:col-span-2 md:col-span-4 bg-[#1D1616] rounded-[2rem] md:rounded-[2.5rem] p-8 md:p-10 shadow-2xl relative overflow-hidden group min-h-[300px] flex flex-col justify-center">
-            {/* Background Hud Pattern */}
-            <div className="absolute inset-0 opacity-[0.03] pointer-events-none" style={{ backgroundImage: 'radial-gradient(#D84040 1px, transparent 1px)', backgroundSize: '20px 20px' }}></div>
-            <div className="absolute top-0 right-0 w-48 h-48 bg-[#D84040]/5 blur-[80px] rounded-full"></div>
+          {/* 🗓️ Weekly Activity Log */}
+          <div className="sm:col-span-2 md:col-span-4 bg-white rounded-[2.5rem] p-10 shadow-[16px_16px_0_0_#4B87F8] border-[4px] border-[#4B87F8] relative overflow-hidden group min-h-[350px] flex flex-col justify-center hover:shadow-[20px_20px_0_0_#FFD700] transition-all duration-500">
+            <div className="absolute inset-0 opacity-[0.02] pointer-events-none" style={{ backgroundImage: 'radial-gradient(#4B87F8 1px, transparent 1px)', backgroundSize: '30px 30px' }}></div>
 
-            <div className="flex flex-col xl:flex-row gap-8 md:gap-12 items-center xl:items-center h-full relative z-10">
-              <div className="space-y-4 md:space-y-6 max-w-full xl:max-w-[220px] w-full text-center xl:text-left">
-                <div className="inline-flex items-center gap-3 px-4 py-1.5 bg-white/5 border border-white/10 rounded-full">
-                  <Flame size={14} className="text-[#D84040] animate-pulse" />
-                  <span className="text-[10px] font-black text-white/50 uppercase tracking-widest">Temporal_Sync_Active</span>
+            <div className="flex flex-col xl:flex-row gap-10 items-center h-full relative z-10">
+              <div className="space-y-6 max-w-full xl:max-w-[240px] w-full text-center xl:text-left">
+                <div className="inline-flex items-center gap-3 px-4 py-1.5 bg-[#FFD700]/10 border-[2px] border-[#FFD700]/20 rounded-xl">
+                  <Activity size={14} className="text-[#FFD700] animate-pulse" />
+                  <span className="text-[10px] font-black text-[#4B87F8] uppercase tracking-widest">Active Tracking</span>
                 </div>
 
-                <div className="space-y-2">
-                  <h3 className="text-xl md:text-2xl font-black text-white uppercase italic tracking-tighter leading-none">
-                    Temporal_Registry
+                <div className="space-y-3">
+                  <h3 className="text-2xl md:text-3xl font-black text-[#4B87F8] uppercase italic tracking-tighter leading-none">
+                    Weekly Recap
                   </h3>
-                  <p className="text-[9px] font-bold text-gray-500 uppercase tracking-widest leading-relaxed">
-                    Consistent nodal synchronization required for sequence retention.
+                  <p className="text-[10px] font-black text-[#4B87F8]/40 uppercase tracking-widest leading-relaxed italic">
+                    Consistency is the key to mastering new skills.
                   </p>
                 </div>
 
-                <div className="flex justify-center xl:justify-start gap-2">
-                  {[0, 1, 2, 3, 4, 5, 6].map(i => (
-                    <div key={i} className={`w-2.5 h-2.5 rounded-full transition-all duration-500 ${dailyStreakData[i]?.Hours > 0 ? 'bg-[#D84040] shadow-[0_0_10px_rgba(216,64,64,0.5)]' : 'bg-white/5'}`}></div>
+                <div className="flex justify-center xl:justify-start gap-2.5">
+                  {[...Array(7)].map((_, i) => (
+                    <div key={i} className={`w-3 h-3 rounded-full transition-all duration-500 border-2 ${dailyStreakData[i]?.Hours > 0 ? 'bg-[#FFD700] border-[#FFD700] shadow-[0_0_12px_rgba(255,215,0,0.6)]' : 'bg-transparent border-[#4B87F8]/10'}`}></div>
                   ))}
                 </div>
               </div>
 
               <div className="flex-1 flex justify-center items-center w-full">
-                <div className="grid grid-cols-7 gap-3 md:gap-4 w-full">
+                <div className="grid grid-cols-7 gap-4 md:gap-6 w-full">
                   {dailyStreakData.map((d, i) => (
-                    <div key={i} className="flex flex-col items-center gap-3 group/day cursor-help">
-                      <span className="text-[9px] font-black text-white/20 uppercase tracking-widest group-hover/day:text-[#D84040] transition-colors">{d.day}</span>
-                      <div className="relative w-full h-24 md:h-32 bg-white/5 rounded-2xl overflow-hidden border border-white/10 group-hover/day:border-[#D84040]/30 transition-all duration-500">
-                        {/* Vertical Scanline Effect */}
-                        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#D84040]/5 to-transparent w-full h-[20%] animate-scan opacity-0 group-hover/day:opacity-100"></div>
+                    <div key={i} className="flex flex-col items-center gap-4 group/day cursor-pointer">
+                      <span className="text-[10px] font-black text-[#4B87F8]/30 uppercase tracking-widest group-hover/day:text-[#4B87F8] transition-colors">{d.day}</span>
+                      <div className="relative w-full h-32 md:h-40 bg-[#B0E0E6]/10 rounded-2xl overflow-hidden border-[2px] border-[#4B87F8]/10 group-hover/day:border-[#4B87F8]/40 transition-all duration-500">
+                        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#4B87F8]/5 to-transparent w-full h-[30%] animate-scan opacity-0 group-hover/day:opacity-100"></div>
 
                         <div
-                          className="absolute bottom-0 w-full bg-gradient-to-t from-[#D84040] to-red-500 shadow-[0_-5px_15px_rgba(216,64,64,0.3)] transition-all duration-1000"
+                          className="absolute bottom-0 w-full bg-gradient-to-t from-[#4B87F8] to-[#B0E0E6] shadow-[0_-5px_20px_rgba(75,135,248,0.2)] transition-all duration-1000"
                           style={{ height: `${Math.min(100, (d.Hours / 4) * 100)}%` }}
                         >
-                          <div className="absolute top-0 left-0 w-full h-px bg-white/40"></div>
+                          <div className="absolute top-0 left-0 w-full h-1 bg-white/40"></div>
                         </div>
 
-                        <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover/day:opacity-100 transition-all duration-300 backdrop-blur-[2px]">
-                          <span className="text-xs font-black text-white italic">{d.Hours}H</span>
+                        <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover/day:opacity-100 transition-all duration-300 backdrop-blur-[4px] bg-white/10">
+                          <span className="text-sm font-black text-[#4B87F8] italic">{d.Hours}H</span>
                         </div>
                       </div>
                     </div>
@@ -418,54 +428,61 @@ const StudentDashboard = () => {
           </div>
         </section>
 
-        {/* 🎯 Operation Roadmap (Enrolled Courses) */}
-        <section className="space-y-6 md:space-y-8">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <div className="flex items-center gap-3 md:gap-6">
-              <h2 className="text-xl md:text-3xl font-black text-gray-800 uppercase italic tracking-tighter">Current_Operations</h2>
-              <div className="h-px w-20 md:w-32 bg-gray-200 hidden xs:block"></div>
+        {/* 🎯 Current Learning Path */}
+        <section className="space-y-10">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-6 border-b-[4px] border-[#4B87F8]/10 pb-8">
+            <div className="flex items-center gap-4">
+              <div className="w-12 h-12 bg-[#4B87F8] rounded-xl flex items-center justify-center text-white shadow-lg">
+                <BookOpen size={24} />
+              </div>
+              <h2 className="text-3xl md:text-5xl font-black text-[#4B87F8] uppercase italic tracking-tighter">My Active Courses</h2>
             </div>
+
             <button
               onClick={() => navigate('/my-enrollments')}
-              className="w-full sm:w-auto px-6 py-2.5 bg-[#1D1616] text-white rounded-xl text-[9px] md:text-[10px] font-black uppercase tracking-widest hover:bg-[#D84040] transition-colors shadow-lg shadow-black/10"
+              className="group relative px-10 py-5 bg-[#4B87F8] text-white text-[12px] font-black uppercase tracking-widest italic shadow-[8px_8px_0_0_#FFD700] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all rounded-2xl border-[3px] border-white"
             >
-              All_Enrollments
+              All Enrollments
             </button>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
             {progressData.slice(0, 3).map((course, idx) => (
               <div
                 key={idx}
                 onClick={() => navigate(`/player/${course.courseId}`)}
-                className="bg-white rounded-[2rem] overflow-hidden border border-gray-100 shadow-sm hover:shadow-2xl transition-all duration-500 group cursor-pointer"
+                className="bg-white rounded-[2.5rem] overflow-hidden border-[4px] border-[#4B87F8] shadow-[12px_12px_0_0_#4B87F8] hover:shadow-[16px_16px_0_0_#FFD700] transition-all duration-500 group cursor-pointer relative"
               >
-                <div className="p-6 md:p-8 space-y-5 md:space-y-6">
+                <div className="absolute top-0 right-0 w-32 h-32 bg-[#4B87F8]/5 -skew-x-12 translate-x-12 -translate-y-12 transition-transform group-hover:translate-x-8 group-hover:-translate-y-8"></div>
+
+                <div className="p-8 md:p-10 space-y-8 relative z-10">
                   <div className="flex justify-between items-start">
-                    <div className="w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-[#1D1616] text-white flex items-center justify-center font-black text-lg md:text-xl italic group-hover:bg-[#D84040] transition-colors duration-500 shadow-lg shadow-black/10">
+                    <div className="w-16 h-16 rounded-2xl bg-[#B0E0E6]/20 text-[#4B87F8] flex items-center justify-center font-black text-2xl italic group-hover:bg-[#4B87F8] group-hover:text-white border-[3px] border-[#4B87F8]/10 transition-all duration-500">
                       {idx + 1 < 10 ? `0${idx + 1}` : idx + 1}
                     </div>
                     <div className="flex flex-col items-end">
-                      <span className="text-[10px] md:text-xs font-black text-[#D84040] uppercase tracking-widest">{course.progressPercent}%</span>
-                      <span className="text-[7px] md:text-[8px] font-bold text-gray-300 uppercase italic">Last_Sync: {new Date(course.lastUpdated).toLocaleDateString()}</span>
+                      <span className="text-sm font-black text-[#4B87F8] uppercase tracking-widest">{course.progressPercent}%</span>
+                      <span className="text-[10px] font-bold text-[#4B87F8]/30 uppercase italic">ID: {course.courseId.slice(-6).toUpperCase()}</span>
                     </div>
                   </div>
 
-                  <div className="min-h-[3rem]">
-                    <h4 className="text-lg md:text-xl font-black text-gray-800 uppercase italic tracking-tight line-clamp-2 group-hover:text-[#D84040] transition-colors leading-tight">{course.courseTitle}</h4>
-                    <p className="text-[9px] md:text-[10px] font-bold text-gray-400 uppercase tracking-widest mt-1 italic">{course.category}</p>
+                  <div className="min-h-[4rem] space-y-2">
+                    <h4 className="text-2xl md:text-3xl font-black text-[#4B87F8] uppercase italic tracking-tighter line-clamp-2 group-hover:text-[#FFD700] transition-colors leading-[0.9]">{course.courseTitle}</h4>
+                    <p className="text-[11px] font-black text-[#4B87F8]/40 uppercase tracking-[0.3em] italic">{course.category}</p>
                   </div>
 
-                  <div className="space-y-3 md:space-y-4">
-                    <div className="h-2.5 md:h-3 w-full bg-gray-50 rounded-full border border-gray-100 overflow-hidden p-[2px]">
+                  <div className="space-y-4">
+                    <div className="h-4 w-full bg-[#B0E0E6]/10 rounded-full border-[2px] border-[#4B87F8]/10 overflow-hidden p-[3px]">
                       <div
-                        className="h-full bg-gradient-to-r from-[#1D1616] to-[#D84040] rounded-full transition-all duration-1000"
+                        className="h-full bg-gradient-to-r from-[#4B87F8] to-[#B0E0E6] rounded-full transition-all duration-1000 relative"
                         style={{ width: `${course.progressPercent}%` }}
-                      ></div>
+                      >
+                        <div className="absolute inset-0 bg-white/20 animate-pulse"></div>
+                      </div>
                     </div>
-                    <div className="flex justify-between items-center text-[8px] md:text-[9px] font-black text-gray-400 uppercase tracking-[0.25em]">
-                      <span>NODES: {course.completed}/{course.total}</span>
-                      <span className="hidden sm:inline-block opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1">RESUME_SEQUENCE <ArrowUpRight size={10} strokeWidth={3} /></span>
+                    <div className="flex justify-between items-center text-[10px] font-black text-[#4B87F8]/40 uppercase tracking-[0.3em]">
+                      <span>UNITS: {course.completed}/{course.total}</span>
+                      <span className="hidden sm:flex opacity-0 group-hover:opacity-100 transition-all items-center gap-2 translate-x-4 group-hover:translate-x-0">RESUME_STUDY <ArrowUpRight size={14} strokeWidth={3} /></span>
                     </div>
                   </div>
                 </div>
@@ -474,15 +491,17 @@ const StudentDashboard = () => {
           </div>
         </section>
 
-        {/* 🧭 Discovery Protocol (Recommendations) */}
+        {/* 🧭 Course Discovery */}
         {(recommendations.length > 0 ? recommendations : recommendedCourses).length > 0 && (
-          <section className="bg-white rounded-[2rem] md:rounded-[3rem] p-8 md:p-16 border border-gray-100 shadow-sm space-y-10 md:space-y-12">
-            <div className="flex flex-col gap-2">
-              <h2 className="text-xl md:text-4xl font-black text-gray-800 uppercase italic tracking-tighter">Discovery_Protocol</h2>
-              <p className="text-[8px] md:text-[10px] font-bold text-gray-400 uppercase tracking-[0.35em] italic">Neural-matched operations based on your current synchronization history</p>
+          <section className="bg-white rounded-[3rem] p-10 md:p-16 border-[4px] border-[#4B87F8] shadow-[20px_20px_0_0_#4B87F8] space-y-12 relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-64 h-64 bg-[#B0E0E6]/10 blur-[80px] -z-10"></div>
+
+            <div className="flex flex-col gap-3">
+              <h2 className="text-3xl md:text-5xl font-black text-[#4B87F8] uppercase italic tracking-tighter">Recommended Projects</h2>
+              <p className="text-[11px] font-black text-[#4B87F8]/40 uppercase tracking-[0.4em] italic">Hand-picked modules based on your profile analytics</p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-10">
               {(recommendations.length > 0 ? recommendations : recommendedCourses)
                 .slice(0, 4)
                 .map((course) => (
@@ -490,47 +509,50 @@ const StudentDashboard = () => {
                 ))}
             </div>
 
-            <div className="pt-6 md:pt-8 border-t border-gray-100 flex justify-center">
+            <div className="pt-10 border-t-[3px] border-[#4B87F8]/10 flex justify-center">
               <button
                 onClick={() => navigate('/course-list')}
-                className="w-full sm:w-auto flex items-center justify-center gap-4 px-8 md:px-10 py-4 md:py-5 bg-[#F8FAFC] text-gray-800 rounded-2xl font-black uppercase tracking-widest text-[10px] md:text-xs hover:bg-[#1D1616] hover:text-white transition-all group"
+                className="group relative px-12 py-6 bg-[#B0E0E6]/20 text-[#4B87F8] rounded-2xl font-black uppercase tracking-[0.4em] text-[11px] italic transition-all border-[3px] border-[#4B87F8]/20 hover:border-[#4B87F8] hover:bg-white hover:-translate-y-1"
               >
-                Explore_Full_Archive <Zap size={16} className="text-[#D84040] group-hover:scale-125 transition-transform" />
+                <div className="flex items-center gap-4">
+                  Explore Full Archive
+                  <Zap size={18} className="text-[#FFD700] group-hover:scale-125 transition-transform" />
+                </div>
               </button>
             </div>
           </section>
         )}
 
-        {/* 🚀 System Hub (CTAs) */}
-        <section className="flex flex-col sm:flex-row justify-center gap-6">
+        {/* 🚀 Quick Navigation Hub */}
+        <section className="flex flex-col sm:flex-row justify-center gap-8">
           <button
             onClick={() => navigate('/leaderboard')}
-            className="w-full sm:flex-1 bg-white border border-gray-100 p-6 md:p-8 rounded-[2rem] shadow-sm hover:shadow-2xl transition-all group overflow-hidden relative"
+            className="w-full sm:flex-1 bg-white border-[4px] border-[#4B87F8] p-8 rounded-[2.5rem] shadow-[12px_12px_0_0_#4B87F8] hover:shadow-[16px_16px_0_0_#FFD700] transition-all group overflow-hidden relative"
           >
-            <div className="absolute right-[-10px] top-[-10px] opacity-5 group-hover:opacity-10 transition-opacity"><Trophy size={80} /></div>
-            <div className="flex items-center gap-4 md:gap-6 relative z-10">
-              <div className="w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-cyan-50 flex items-center justify-center text-cyan-500 group-hover:bg-cyan-500 group-hover:text-white transition-all duration-500">
-                <Trophy size={24} />
+            <div className="absolute right-[-20px] top-[-20px] opacity-10 group-hover:opacity-30 transition-all group-hover:scale-110"><Trophy size={100} className="text-[#4B87F8]" /></div>
+            <div className="flex items-center gap-6 relative z-10">
+              <div className="w-16 h-16 rounded-2xl bg-[#B0E0E6]/20 flex items-center justify-center text-[#4B87F8] group-hover:bg-[#4B87F8] group-hover:text-white border-[2px] border-[#4B87F8]/10 transition-all duration-500">
+                <Trophy size={28} />
               </div>
               <div className="text-left">
-                <h4 className="text-[9px] md:text-[10px] font-black text-gray-400 uppercase tracking-widest">Global_Rank</h4>
-                <p className="text-lg md:text-xl font-black italic tracking-tight text-gray-800 uppercase">Leaderboard</p>
+                <h4 className="text-[10px] font-black text-[#4B87F8]/40 uppercase tracking-widest mb-1">Global Standings</h4>
+                <p className="text-2xl font-black italic tracking-tighter text-[#4B87F8] uppercase">Leaderboard</p>
               </div>
             </div>
           </button>
 
           <button
             onClick={() => navigate('/tracks')}
-            className="w-full sm:flex-1 bg-white border border-gray-100 p-6 md:p-8 rounded-[2rem] shadow-sm hover:shadow-2xl transition-all group overflow-hidden relative"
+            className="w-full sm:flex-1 bg-white border-[4px] border-[#4B87F8] p-8 rounded-[2.5rem] shadow-[12px_12px_0_0_#4B87F8] hover:shadow-[16px_16px_0_0_#FFD700] transition-all group overflow-hidden relative"
           >
-            <div className="absolute right-[-10px] top-[-10px] opacity-5 group-hover:opacity-10 transition-opacity"><Compass size={80} /></div>
-            <div className="flex items-center gap-4 md:gap-6 relative z-10">
-              <div className="w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-purple-50 flex items-center justify-center text-purple-500 group-hover:bg-purple-500 group-hover:text-white transition-all duration-500">
-                <Layout size={24} />
+            <div className="absolute right-[-20px] top-[-20px] opacity-10 group-hover:opacity-30 transition-all group-hover:scale-110"><Compass size={100} className="text-[#4B87F8]" /></div>
+            <div className="flex items-center gap-6 relative z-10">
+              <div className="w-16 h-16 rounded-2xl bg-[#B0E0E6]/20 flex items-center justify-center text-[#4B87F8] group-hover:bg-[#4B87F8] group-hover:text-white border-[2px] border-[#4B87F8]/10 transition-all duration-500">
+                <Compass size={28} />
               </div>
               <div className="text-left">
-                <h4 className="text-[9px] md:text-[10px] font-black text-gray-400 uppercase tracking-widest">Career_Paths</h4>
-                <p className="text-lg md:text-xl font-black italic tracking-tight text-gray-800 uppercase">Tracks_Page</p>
+                <h4 className="text-[10px] font-black text-[#4B87F8]/40 uppercase tracking-widest mb-1">Learning Paths</h4>
+                <p className="text-2xl font-black italic tracking-tighter text-[#4B87F8] uppercase">Explore Tracks</p>
               </div>
             </div>
           </button>
@@ -543,7 +565,7 @@ const StudentDashboard = () => {
       <style>{`
           .custom-scrollbar::-webkit-scrollbar { width: 4px; }
           .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
-          .custom-scrollbar::-webkit-scrollbar-thumb { background: #D8404033; border-radius: 99px; }
+          .custom-scrollbar::-webkit-scrollbar-thumb { background: #4B87F833; border-radius: 99px; }
           @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
           main > section { animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; }
           main > section:nth-child(1) { animation-delay: 0.1s; }

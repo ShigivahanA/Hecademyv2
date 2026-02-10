@@ -2,6 +2,8 @@ import React, { useEffect, useState } from "react";
 import Footer from "../../components/student/Footer";
 import Loading from "../../components/student/Loading";
 import { useNavigate } from "react-router-dom";
+import { motion } from "framer-motion";
+import { Sparkles, Target, Rocket, Users, ShieldCheck, ChevronRight } from "lucide-react";
 
 const About = () => {
   const [loading, setLoading] = useState(true);
@@ -9,157 +11,175 @@ const About = () => {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    const timer = setTimeout(() => setLoading(false), 1500);
+    const timer = setTimeout(() => setLoading(false), 1000);
     return () => clearTimeout(timer);
   }, []);
 
   if (loading) return <Loading />;
 
   return (
-    <div className="bg-[#F5F5F7]">
-      <div className="relative md:px-36 px-8 py-20 text-left min-h-screen">
+    <div className="bg-[#B0E0E6]/10 min-h-screen flex flex-col selection:bg-[#4B87F8]/10 selection:text-[#4B87F8]">
 
-        {/* Environment Header */}
-        <div className="flex flex-col gap-2 mb-20 border-b-4 border-[#1D1616] pb-10">
-          <div className="flex items-center gap-3">
-            <span className="w-2 h-2 bg-[#D84040]"></span>
-            <span className="text-[10px] font-black uppercase tracking-[0.5em] text-[#1D1616]/40">MISSION_CONTROL // CORE_IDENTITY</span>
+      <div className="flex-grow relative md:px-36 px-6 py-16 lg:py-24 text-left overflow-hidden">
+
+        {/* Backdrop Element */}
+        <div className="absolute top-0 right-0 w-1/3 h-full bg-[#4B87F8]/5 -skew-x-12 translate-x-1/2 pointer-events-none"></div>
+
+        {/* 🏔️ Page Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="flex flex-col gap-4 mb-20 border-b-2 border-[#4B87F8]/10 pb-12"
+        >
+          <div className="flex items-center gap-4">
+            <div className="w-10 h-1 bg-[#FFD700] rounded-full"></div>
+            <span className="text-[10px] font-black uppercase tracking-[0.4em] text-[#4B87F8] italic">Our Mission</span>
           </div>
-          <h1 className="text-4xl md:text-7xl font-black uppercase italic tracking-tighter text-[#1D1616] leading-none">
-            ABOUT_<span className="text-[#D84040]">HECADEMY</span>
+          <h1 className="text-4xl md:text-7xl font-black uppercase italic tracking-tighter text-[#4B87F8] leading-none">
+            About <span className="text-[#FFD700]">Hecademy</span>
           </h1>
-          <div className="flex items-center gap-2 mt-4">
-            <span onClick={() => navigate("/")} className="text-[10px] font-black uppercase text-[#D84040] cursor-pointer hover:underline">ROOT_DIR</span>
-            <span className="text-[10px] font-black opacity-20">/</span>
-            <span className="text-[10px] font-black uppercase opacity-60">IDENTITY_FILE</span>
+          <div className="flex items-center gap-3 mt-4 text-[10px] font-black uppercase tracking-widest text-[#4B87F8]/40">
+            <span onClick={() => navigate("/")} className="hover:text-[#4B87F8] cursor-pointer transition-colors text-[#4B87F8]">Home</span>
+            <span>/</span>
+            <span className="text-[#4B87F8] italic">Our Roadmap</span>
           </div>
-        </div>
+        </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16">
 
-          {/* Main Content Column */}
+          {/* 📄 Main Content Hub */}
           <div className="lg:col-span-8 space-y-16">
 
-            {/* Vision Module */}
-            <section className="relative">
-              <div className="flex items-center gap-4 mb-6">
-                <h2 className="text-2xl font-black uppercase italic text-[#1D1616]">THE_VISION</h2>
-                <div className="h-px flex-grow bg-[#1D1616]/10"></div>
+            {/* Goal Module */}
+            <motion.section
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              className="relative"
+            >
+              <div className="flex items-center gap-6 mb-8">
+                <Target className="text-[#4B87F8]" size={24} />
+                <h2 className="text-2xl font-black uppercase italic text-[#4B87F8] tracking-tighter">Our Goal</h2>
+                <div className="h-0.5 flex-grow bg-[#4B87F8]/5 rounded-full"></div>
               </div>
-              <div className="bg-white border-l-8 border-[#D84040] p-8 shadow-[12px_12px_0_0_rgba(29,22,22,0.05)]">
-                <p className="text-lg md:text-xl font-bold leading-relaxed text-[#1D1616]">
-                  Hecademy was founded with a single vision — to make learning accessible, personalized, and meaningful for everyone. In a world where education is rapidly evolving, we believe that technology can bridge the gap between curiosity and capability.
+              <div className="bg-white border-l-8 border-[#FFD700] p-10 md:p-14 rounded-r-[3rem] shadow-[20px_20px_0_0_#4B87F805] relative overflow-hidden group">
+                <div className="absolute top-0 right-0 p-8 opacity-5 group-hover:scale-110 transition-transform duration-1000">
+                  <Sparkles size={120} />
+                </div>
+                <p className="text-lg md:text-2xl font-bold leading-relaxed text-[#4B87F8]/80 italic relative z-10">
+                  Hecademy was started to make learning easy, personal, and useful for everyone. We believe technology should help you learn anything you want.
                 </p>
               </div>
-            </section>
+            </motion.section>
 
             {/* Story Module */}
-            <section>
-              <div className="flex items-center gap-4 mb-6">
-                <h2 className="text-2xl font-black uppercase italic text-[#1D1616]">OUR_STORY</h2>
-                <div className="h-px flex-grow bg-[#1D1616]/10"></div>
+            <motion.section
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              className="space-y-8"
+            >
+              <div className="flex items-center gap-6">
+                <Rocket className="text-[#4B87F8]" size={24} />
+                <h2 className="text-2xl font-black uppercase italic text-[#4B87F8] tracking-tighter">Our Story</h2>
               </div>
-              <div className="space-y-6 text-gray-500 font-bold uppercase text-xs md:text-sm leading-loose">
-                <p>
-                  Hecademy began as a small idea between a group of passionate learners and educators who wanted to revolutionize the way students engage with online education. We noticed that most online learning platforms focused solely on delivering video content but lacked engagement, personalization, and practical interaction.
+              <div className="space-y-8 text-[#4B87F8]/60 font-bold uppercase text-[11px] md:text-xs leading-loose italic max-w-3xl">
+                <p className="border-l-2 border-[#4B87F8]/10 pl-8">
+                  Hecademy began with teachers who wanted to make online learning more exciting. Most sites just let you watch; we help you actually do.
                 </p>
-                <p>
-                  Over countless nights of brainstorming, designing, and building, we created Hecademy — a smart, intuitive, and inclusive learning platform that goes beyond traditional e-learning.
+                <p className="border-l-2 border-[#4B87F8]/10 pl-8">
+                  After lots of hard work, we built a site that is easy to use and ready for the future of learning.
                 </p>
               </div>
-            </section>
+            </motion.section>
 
             {/* Values Technical Matrix */}
-            <section>
-              <div className="flex items-center gap-4 mb-10">
-                <h2 className="text-2xl font-black uppercase italic text-[#1D1616]">CORE_VALUES_MATRIX</h2>
-                <div className="h-px flex-grow bg-[#1D1616]/10"></div>
+            <section className="space-y-10">
+              <div className="flex items-center gap-6">
+                <ShieldCheck className="text-[#4B87F8]" size={24} />
+                <h2 className="text-2xl font-black uppercase italic text-[#4B87F8] tracking-tighter">Our Beliefs</h2>
+                <div className="h-0.5 flex-grow bg-[#4B87F8]/5 rounded-full"></div>
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 {[
-                  { title: "Empathy", desc: "Understanding the learner's journey to create inclusive, stress-free tools." },
-                  { title: "Innovation", desc: "Constant exploration of AI, data viz, and gamification for dynamic learning." },
-                  { title: "Integrity", desc: "Ethical education and completely transparent learning outcomes." },
-                  { title: "Community", desc: "A network of learners and mentors helping each other achieve dominance." }
+                  { title: "Care", desc: "Building tools that truly help you learn.", icon: "01" },
+                  { title: "New Ideas", desc: "Always finding better ways to teach.", icon: "02" },
+                  { title: "Honesty", desc: "Teaching you real skills with real results.", icon: "03" },
+                  { title: "Friends", desc: "A big group of people helping each other grow.", icon: "04" }
                 ].map((val, i) => (
-                  <div key={i} className="group p-6 bg-white border-2 border-[#1D1616]/10 hover:border-[#1D1616] transition-all relative overflow-hidden">
-                    <div className="absolute top-0 right-0 p-2 opacity-10 font-black text-4xl italic group-hover:opacity-20 transition-opacity">0{i + 1}</div>
-                    <h3 className="text-[#D84040] font-black uppercase tracking-widest text-sm mb-2 italic">PROTOCOL_{val.title.toUpperCase()}</h3>
-                    <p className="text-[11px] font-bold text-gray-400 leading-relaxed uppercase">{val.desc}</p>
-                  </div>
+                  <motion.div
+                    key={i}
+                    whileHover={{ y: -5 }}
+                    className="p-8 bg-white border-2 border-[#4B87F8]/5 rounded-3xl hover:border-[#4B87F8] transition-all relative overflow-hidden shadow-sm"
+                  >
+                    <div className="absolute top-0 right-0 p-4 opacity-[0.03] font-black text-6xl italic text-[#4B87F8]">{val.icon}</div>
+                    <h3 className="text-[#FFD700] font-black uppercase tracking-widest text-sm mb-3 italic">{val.title}</h3>
+                    <p className="text-[10px] font-bold text-[#4B87F8]/50 leading-relaxed uppercase italic">{val.desc}</p>
+                  </motion.div>
                 ))}
               </div>
             </section>
 
-            {/* Experience & Future */}
-            <section className="grid grid-cols-1 md:grid-cols-2 gap-12 pt-8">
-              <div className="space-y-4">
-                <h3 className="text-lg font-black uppercase italic text-[#1D1616] border-b-2 border-[#1D1616] pb-2">THE_EXPERIENCE</h3>
-                <p className="text-[11px] font-bold text-gray-400 uppercase leading-loose">
-                  Interactive dashboards. Leaderboards. Integrated code editors. Every feature in Hecademy was crafted with technical purpose to ensure you truly understand the concepts.
-                </p>
-              </div>
-              <div className="space-y-4">
-                <h3 className="text-lg font-black uppercase italic text-[#1D1616] border-b-2 border-[#1D1616] pb-2">THE_FUTURE</h3>
-                <p className="text-[11px] font-bold text-gray-400 uppercase leading-loose">
-                  Integrating deeper with the global ecosystem. AI-driven mentorship, adaptive difficulty, and verified certification frameworks. The roadmap is aggressive.
-                </p>
-              </div>
-            </section>
-
           </div>
 
-          {/* Side HUD Column */}
+          {/* 📡 Side HUD Column */}
           <div className="lg:col-span-4 space-y-12">
 
             {/* Leadership Council Card */}
-            <div className="bg-[#1D1616] p-8 text-white relative shadow-[12px_12px_0_0_#D84040]">
-              <div className="absolute top-4 right-4 text-[8px] font-black opacity-30 tracking-[0.5em]">AUTH_STBL</div>
-              <h3 className="text-xl font-black uppercase italic tracking-tighter mb-8 border-b border-white/10 pb-4">
-                LEADERSHIP_<span className="text-[#D84040]">COUNCIL</span>
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              className="bg-[#4B87F8] p-10 rounded-[3rem] text-white relative shadow-2xl overflow-hidden group shadow-[#4B87F8]/20"
+            >
+              <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 blur-[100px] pointer-events-none"></div>
+              <h3 className="text-2xl font-black uppercase italic tracking-tighter mb-10 border-b border-white/10 pb-6">
+                The <span className="text-[#FFD700]">Founders</span>
               </h3>
 
-              <div className="space-y-6">
+              <div className="space-y-8">
                 {[
-                  { name: "Jaianandakrishnaa K", role: "Co-Founder / Architect" },
-                  { name: "Shigivahan A", role: "Co-Founder / Systems" },
-                  { name: "Charan Vivek Raj R", role: "Co-Founder / Intelligence" }
+                  { name: "Jaianandakrishnaa K", role: "Design / Build" },
+                  { name: "Shigivahan A", role: "Servers / Speed" },
+                  { name: "Charan Vivek Raj R", role: "Smart AI / Look" }
                 ].map((lead, i) => (
-                  <div key={i} className="flex flex-col border-l-2 border-[#D84040]/30 hover:border-[#D84040] transition-colors pl-4">
-                    <span className="text-xs font-black uppercase italic text-[#EEEEEE]">{lead.name}</span>
-                    <span className="text-[9px] font-bold uppercase text-[#D84040] opacity-60 mt-1">{lead.role}</span>
+                  <div key={i} className="flex flex-col border-l-2 border-[#FFD700]/40 hover:border-[#FFD700] transition-all pl-6 group/item">
+                    <span className="text-sm font-black uppercase italic text-white group-hover/item:text-[#FFD700] transition-colors">{lead.name}</span>
+                    <span className="text-[9px] font-bold uppercase text-white/50 mt-1 tracking-widest">{lead.role}</span>
                   </div>
                 ))}
               </div>
 
-              <div className="mt-12 flex items-center justify-between opacity-20 border-t border-white/5 pt-4">
-                <span className="text-[8px] font-black uppercase tracking-widest">EST. 2024</span>
-                <div className="flex gap-1">
+              <div className="mt-12 flex items-center justify-between opacity-30 pt-6 border-t border-white/10">
+                <span className="text-[9px] font-black uppercase tracking-[0.3em]">EST. 2024</span>
+                <div className="flex gap-1.5">
                   {[...Array(4)].map((_, i) => (
-                    <div key={i} className="w-1.5 h-1.5 bg-white"></div>
+                    <div key={i} className="w-1.5 h-1.5 bg-white rounded-full"></div>
                   ))}
                 </div>
               </div>
-            </div>
+            </motion.div>
 
-            {/* Static Stats HUD */}
-            <div className="p-8 border-4 border-[#1D1616] bg-white text-[#1D1616]">
-              <div className="flex flex-col gap-8">
+            {/* Performance HUD */}
+            <div className="p-10 bg-white rounded-[3.5rem] border-2 border-[#4B87F8]/5 shadow-[12px_12px_0_0_#4B87F805] space-y-10">
+              <div className="flex items-center gap-3">
+                <Users className="text-[#4B87F8]" size={20} />
+                <span className="text-[10px] font-black uppercase tracking-widest text-[#4B87F8]/40 italic">Global Stats</span>
+              </div>
+
+              <div className="space-y-8">
                 <div>
-                  <span className="text-[10px] font-black uppercase opacity-40 block mb-1">SYSTEM_REACH</span>
-                  <span className="text-4xl font-black italic">GLOBAL</span>
+                  <h4 className="text-4xl font-black italic text-[#4B87F8]">99.2%</h4>
+                  <span className="text-[9px] font-black uppercase text-[#FFD700] italic tracking-widest">Happy Students</span>
                 </div>
                 <div>
-                  <span className="text-[10px] font-black uppercase opacity-40 block mb-1">LEARNER_SYNC_RATE</span>
-                  <span className="text-4xl font-black italic">99.2%</span>
+                  <h4 className="text-4xl font-black italic text-[#4B87F8]">GLOBAL</h4>
+                  <span className="text-[9px] font-black uppercase text-[#FFD700] italic tracking-widest">Always Online</span>
                 </div>
-                <div className="pt-4 border-t-2 border-dashed border-[#1D1616]/10">
-                  <p className="text-[9px] font-black uppercase leading-tight opacity-60">
-                    PROXIMITY_DETECTION: ONLINE <br />
-                    KERNEL_SYNC: STABLE <br />
-                    DEPLOYMENT_NODES: ACTIVE
-                  </p>
-                </div>
+              </div>
+
+              <div className="pt-8 border-t border-[#4B87F8]/5">
+                <p className="text-[9px] font-black uppercase leading-relaxed text-[#4B87F8]/20 italic">
+                  Servers: Live <br />
+                  Data: 100% OK
+                </p>
               </div>
             </div>
 
@@ -168,17 +188,30 @@ const About = () => {
         </div>
 
         {/* Join the Revolution CTA */}
-        <div className="mt-32 p-12 border-4 border-[#1D1616] text-center bg-white relative overflow-hidden group hover:shadow-[16px_16px_0_0_#1D1616] transition-all duration-500">
-          <div className="absolute inset-0 opacity-[0.03] group-hover:opacity-[0.07] transition-opacity pointer-events-none" style={{ backgroundImage: 'radial-gradient(#1D1616 1px, transparent 1px)', backgroundSize: '20px 20px' }}></div>
-          <span className="text-[10px] font-black uppercase tracking-[1em] text-[#D84040] mb-4 block">TERMINAL_GATEWAY</span>
-          <h2 className="text-3xl md:text-5xl font-black uppercase italic text-[#1D1616] mb-8">Ready to join the <span className="text-[#D84040]">Revolution?</span></h2>
-          <button
-            onClick={() => navigate('/course-list')}
-            className="px-12 py-4 bg-[#1D1616] text-white font-black uppercase tracking-widest text-sm transition-all hover:-translate-y-1 hover:shadow-[8px_8px_0_0_#D84040] active:translate-y-0"
-          >
-            Initialize_Path
-          </button>
-        </div>
+        <motion.div
+          whileHover={{ scale: 1.01 }}
+          className="mt-32 p-12 md:p-20 text-center bg-white border-[6px] border-[#4B87F8]/5 rounded-[4rem] relative overflow-hidden group shadow-2xl"
+        >
+          <div className="absolute top-0 right-0 p-12 opacity-[0.03] rotate-12 group-hover:rotate-0 transition-transform duration-1000 text-[#4B87F8]">
+            <Rocket size={180} />
+          </div>
+
+          <div className="relative z-10 space-y-10">
+            <div className="inline-flex items-center gap-3 bg-[#B0E0E6]/10 px-4 py-2 rounded-xl">
+              <div className="w-2 h-2 rounded-full bg-[#FFD700] animate-pulse"></div>
+              <span className="text-[10px] font-black uppercase tracking-[0.4em] text-[#4B87F8] italic">Get Started</span>
+            </div>
+
+            <h2 className="text-3xl md:text-6xl font-black uppercase italic text-[#4B87F8] leading-none tracking-tighter max-w-2xl mx-auto">Ready to start your <span className="text-[#FFD700]">Legacy?</span></h2>
+
+            <button
+              onClick={() => navigate('/course-list')}
+              className="px-12 py-6 bg-[#4B87F8] text-white font-black uppercase tracking-[0.4em] text-xs rounded-2xl shadow-[12px_12px_0_0_#FFD700] hover:shadow-none hover:bg-[#FFD700] hover:text-[#4B87F8] transition-all active:scale-95"
+            >
+              Start Learning
+            </button>
+          </div>
+        </motion.div>
 
       </div>
       <Footer />
